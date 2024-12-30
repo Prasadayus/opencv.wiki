@@ -13,17 +13,20 @@ New Year update for OpenCV 4.x has been released.
   - Extended LUT for FP16 support #25787.
   - Multiple Eigen library interop improvements #25751.
   - Fixed stdDev tail filling with zeros with HAL in meanStdDev #25789.
-  - Mark cv::Mat(Mat&&) as noexcept #25899
+  - Marked cv::Mat(Mat&&) as noexcept #25899
+  - Fixed invalid attribute value handling in FileStorage #25955.
 
 - Calib3d module:
-  - Chessboard detector improvements #25427
+  - Multiple chessboard detector improvements #25427, #25807, 
   - Enable checkerboard detection with a central / corner marker on a black tile #25808
+  - Fixed Rodrigues CV_32F and CV_64F type mismatch in projectPoints #25824
 
 - Imgproc Module:
   - Fixed bug in contours approximation #25672
   - divSpectrums bugfix #25738
   - Fixed result buffer overflow in intersectConvexConvex_ for non-convex input #25725.
-  - Add a new function that approximates the polygon bounding a convex hull with a certain number of sides #25607
+  - Added a new function that approximates the polygon bounding a convex hull with a certain number of sides #25607
+  - Added flag to GaussianBlur for faster but not bit-exact implementation #25792
 
 - DNN Module:
   - Added DepthToSpace and SpaceToDepth #25779
@@ -32,10 +35,16 @@ New Year update for OpenCV 4.x has been released.
   - Parallel implementation of nary elementwise operations #25630
   - Support for Unflatten operation required by Attention layer #25861
   - Erf and GELU layers optimization #25147
+  - Activations optimization with v_exp #25881
+
+- Objdetect module:
+  - Properly check markers when none are provided #25938.
 
 - Highgui module:
   - New Highgui backend on top of Framebuffer #25661
-  - Fixed HWND_TOP widnowss handling on Windows #25836.
+  - Fixed HWND_TOP widnowss handling on Windows #25836
+  - [GSoC] Added OpenGL support with GTK3 #25822
+  - Several OpenGL related fixed on Linux #25865, #22836
 
 - Imgcodecs module:
   - [GSoC] New API for Animations with WEBP, AVIF and Animated PNG support.
@@ -48,10 +57,11 @@ New Year update for OpenCV 4.x has been released.
 - VideoIO module:
   - Bug fixes foe native video encoding on Android #25716.
   - Added BGRA streams support in GStreamer back-end #25602.
+  - Updated materials for Orbbec cameras support #25813, #25845, 25907
+  - Fixed cv::VideoWriter with FFmpeg timestamps encapsulation #25874
 
 - Video module:
   - Fixed VitTrack in the case where crop size grows until out-of-memory when the input is black #25771
-  - Updated materials for Orbbec cameras support #25813, #25845
 
 - G-API module:
   - Fixed input buffer read overflow in vectorized G-API convertTo implementation #25780.
@@ -64,11 +74,10 @@ New Year update for OpenCV 4.x has been released.
   - KleidiCV HAL for ARM updated to KleidiCV 0.3.
   - Initial version of HAL for RISC-V RVV 1.0 and RISC-V RVV 0.7.1 extensions.
   - More functions in NDSRVP HAL for RISC-V P extension.
-  - Fixed build issues with old and new Intel IPP layouts #25773
+  - Updated built-in IPP to version 2021.12. Fixed build issues with old and new Intel IPP layouts #25773
 
 - Platforms:
   - HWAsan support on Android #25746
-  - Several OpenGL related fixed on Linux #25865, #22836, 
   - Several CUDA fixes for old GPUs without FP16 support #25880
 
 - OpenCV.js
