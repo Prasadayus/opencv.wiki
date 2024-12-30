@@ -2,6 +2,25 @@ Previous Change Logs:
 * [OpenCV v2.2-v4.10](OpenCV-Change-Logs-v2.2%E2%80%90v4.10)
 * [OpenCV v1.0-v2.1](OpenCV-Change-Logs-v1.0%E2%80%90v2.1)
 
+version:4.10.0
+--------------
+
+*December, 2024*
+
+New Year update for OpenCV 4.x has been released.
+
+- Core Module:
+- Imgproc Module:
+- DNN Module:
+- Imgcodecs module:
+  - [GSoC] New API for Animations with WEBP, AVIF and Animated PNG support.
+  - [GSoC] Experimental GIF read & write support with `imreadmulti` & `imwritenulti`.
+
+- Optimizations:
+  - New FastCV-based HAL for Qualcomm SoCs (`-DWITH_FASTCV=ON` CMake option). 
+  - KleidiCV HAL for ARM updated to KleidiCV 0.3.
+  - Initial version of RISC-V RVV 1.0 HAL.
+
 # version:5.0-alpha
 
 *December, 2024*
