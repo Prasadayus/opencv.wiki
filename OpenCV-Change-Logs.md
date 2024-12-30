@@ -2,7 +2,7 @@ Previous Change Logs:
 * [OpenCV v2.2-v4.10](OpenCV-Change-Logs-v2.2%E2%80%90v4.10)
 * [OpenCV v1.0-v2.1](OpenCV-Change-Logs-v1.0%E2%80%90v2.1)
 
-version:4.10.0
+version:4.11.0
 --------------
 
 *December, 2024*
@@ -10,16 +10,69 @@ version:4.10.0
 New Year update for OpenCV 4.x has been released.
 
 - Core Module:
+  - Extended LUT for FP16 support #25787.
+  - Multiple Eigen library interop improvements #25751.
+  - Fixed stdDev tail filling with zeros with HAL in meanStdDev #25789.
+  - Mark cv::Mat(Mat&&) as noexcept #25899
+
+- Calib3d module:
+  - Chessboard detector improvements #25427
+  - Enable checkerboard detection with a central / corner marker on a black tile #25808
+
 - Imgproc Module:
+  - Fixed bug in contours approximation #25672
+  - divSpectrums bugfix #25738
+  - Fixed result buffer overflow in intersectConvexConvex_ for non-convex input #25725.
+  - Add a new function that approximates the polygon bounding a convex hull with a certain number of sides #25607
+
 - DNN Module:
+  - Added DepthToSpace and SpaceToDepth #25779
+  - Fixed CuDNN runtime version check for CuDNN 9+ #25841.
+  - Yolo v10 support and related samples #25794
+  - Parallel implementation of nary elementwise operations #25630
+  - Support for Unflatten operation required by Attention layer #25861
+  - Erf and GELU layers optimization #25147
+
+- Highgui module:
+  - New Highgui backend on top of Framebuffer #25661
+  - Fixed HWND_TOP widnowss handling on Windows #25836.
+
 - Imgcodecs module:
   - [GSoC] New API for Animations with WEBP, AVIF and Animated PNG support.
   - [GSoC] Experimental GIF read & write support with `imreadmulti` & `imwritenulti`.
+  - Initial RGB layout support in imread and imdecode #25809
+  - Fixed imread output type for some cases #25703
+  - Fixed file descriptor leak in HDR decoder #25838
+  - Fixed corrupted JPEG decoding #25864
+
+- VideoIO module:
+  - Bug fixes foe native video encoding on Android #25716.
+  - Added BGRA streams support in GStreamer back-end #25602.
+
+- Video module:
+  - Fixed VitTrack in the case where crop size grows until out-of-memory when the input is black #25771
+  - Updated materials for Orbbec cameras support #25813, #25845
+
+- G-API module:
+  - Fixed input buffer read overflow in vectorized G-API convertTo implementation #25780.
+  - Extended G-API onnx::Params to pass arbitrary session options #25791
+  - Handling I32/I64 data types in G-API ONNX back-end #25817
 
 - Optimizations:
+  - Own vectorized version of v_exp #24941, v_log #25781, v_erf #25872
   - New FastCV-based HAL for Qualcomm SoCs (`-DWITH_FASTCV=ON` CMake option). 
   - KleidiCV HAL for ARM updated to KleidiCV 0.3.
-  - Initial version of RISC-V RVV 1.0 HAL.
+  - Initial version of HAL for RISC-V RVV 1.0 and RISC-V RVV 0.7.1 extensions.
+  - More functions in NDSRVP HAL for RISC-V P extension.
+  - Fixed build issues with old and new Intel IPP layouts #25773
+
+- Platforms:
+  - HWAsan support on Android #25746
+  - Several OpenGL related fixed on Linux #25865, #22836, 
+  - Several CUDA fixes for old GPUs without FP16 support #25880
+
+- OpenCV.js
+  - Multiple test improvements #25732, #25757
 
 # version:5.0-alpha
 
