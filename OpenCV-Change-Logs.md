@@ -9,17 +9,28 @@ version:4.11.0
 
 New Year update for OpenCV 4.x has been released.
 
+- Generic:
+  - RISC-V/AArch64: disable CPU features detection #25901
+
+
 - Core Module:
   - Extended LUT for FP16 support #25787.
   - Multiple Eigen library interop improvements #25751.
   - Fixed stdDev tail filling with zeros with HAL in meanStdDev #25789.
   - Marked cv::Mat(Mat&&) as noexcept #25899
   - Fixed invalid attribute value handling in FileStorage #25955.
+  - Set and check allocator pointer for all cv::Mat instances #25979
+  - Improved accuracy of Rect::contains #26022
+  - Fixed result offset in minMaxIdx with HAL in some cases #26080
+  - Replace C++ operators with wrapper functions on universal intrinsics backends #26109
+  - Extended cv::TickMeter #26212
 
 - Calib3d module:
-  - Multiple chessboard detector improvements #25427, #25807, 
+  - Multiple chessboard detector improvements #25427, #25807, #25991, 26014
   - Enable checkerboard detection with a central / corner marker on a black tile #25808
   - Fixed Rodrigues CV_32F and CV_64F type mismatch in projectPoints #25824
+  - Added fisheye::distort with non-identity projection matrix #25943
+  - SQPnP solver updates #26219
 
 - Imgproc Module:
   - Fixed bug in contours approximation #25672
@@ -27,8 +38,11 @@ New Year update for OpenCV 4.x has been released.
   - Fixed result buffer overflow in intersectConvexConvex_ for non-convex input #25725.
   - Added a new function that approximates the polygon bounding a convex hull with a certain number of sides #25607
   - Added flag to GaussianBlur for faster but not bit-exact implementation #25792
+  - Added flag to cvtColor for faster but not bit-exact implementation #25932
+  - Fix fillPoly drawing over boundaries #26187
 
 - DNN Module:
+  - [GSoC] Blockwise quantization support #25644
   - Added DepthToSpace and SpaceToDepth #25779
   - Fixed CuDNN runtime version check for CuDNN 9+ #25841.
   - Yolo v10 support and related samples #25794
@@ -36,6 +50,11 @@ New Year update for OpenCV 4.x has been released.
   - Support for Unflatten operation required by Attention layer #25861
   - Erf and GELU layers optimization #25147
   - Activations optimization with v_exp #25881
+  - Fix compilation errors with different OpenVINO versions #25987
+  - Fix matmul crash with CuDNN #26029
+  - Added ONNX TopK #23279
+  - Fixed buffer allocation in einsum (fixed random crash on 32-bit platforms) #26059
+  - Leaky RELU support for TFLite #26132.
 
 - Objdetect module:
   - Properly check markers when none are provided #25938.
@@ -53,35 +72,50 @@ New Year update for OpenCV 4.x has been released.
   - Fixed imread output type for some cases #25703
   - Fixed file descriptor leak in HDR decoder #25838
   - Fixed corrupted JPEG decoding #25864
+  - Improved error handling in image codecs #25975
+  - Fixed Bayer2Gray SIMD for U8 #25968
+  - Avoid uninitialized value read in AVIF #26084
+  - Implemented imencodemulti() #26211
 
 - VideoIO module:
   - Bug fixes foe native video encoding on Android #25716.
   - Added BGRA streams support in GStreamer back-end #25602.
   - Updated materials for Orbbec cameras support #25813, #25845, 25907
   - Fixed cv::VideoWriter with FFmpeg timestamps encapsulation #25874
+  - Fixed memory leak in Dshow back-end #26045
+  - Fix V4L NV12 color conversion #26081
 
 - Video module:
   - Fixed VitTrack in the case where crop size grows until out-of-memory when the input is black #25771
+
+- Features2d:
+  - Fixed out of bounds access in SIFT #26148
+  - 
 
 - G-API module:
   - Fixed input buffer read overflow in vectorized G-API convertTo implementation #25780.
   - Extended G-API onnx::Params to pass arbitrary session options #25791
   - Handling I32/I64 data types in G-API ONNX back-end #25817
+  - G-API: Introduce level optimization flag for ONNXRT backend #26293
 
 - Optimizations:
-  - Own vectorized version of v_exp #24941, v_log #25781, v_erf #25872
+  - Own vectorized version of v_exp #24941, v_log #25781, v_erf #25872, v_sin and v_cos #25892, 
   - New FastCV-based HAL for Qualcomm SoCs (`-DWITH_FASTCV=ON` CMake option). 
   - KleidiCV HAL for ARM updated to KleidiCV 0.3.
-  - Initial version of HAL for RISC-V RVV 1.0 and RISC-V RVV 0.7.1 extensions.
-  - More functions in NDSRVP HAL for RISC-V P extension.
+  - Initial version of HAL for RISC-V RVV 1.0 and RISC-V RVV 0.7.1 extensions #26216.
+  - DNN optimization with RISC-V RVV #25883.
+  - More functions in NDSRVP HAL for RISC-V P extension #25786, #26088.
   - Updated built-in IPP to version 2021.12. Fixed build issues with old and new Intel IPP layouts #25773
 
 - Platforms:
   - HWAsan support on Android #25746
   - Several CUDA fixes for old GPUs without FP16 support #25880
+  - Added getStdAllocator() to cv::cuda::GpuMat #25978
+  - Add support for QNX #25832
 
 - OpenCV.js
-  - Multiple test improvements #25732, #25757
+  - Multiple test improvements #25732, #25757, #25961
+  - Split white-list per module. Added opportunity to cover opencv_contrib modules #25986
 
 # version:5.0-alpha
 
