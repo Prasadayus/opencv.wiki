@@ -12,7 +12,7 @@ New Year update for OpenCV 4.x has been released.
 - Generic:
   - RISC-V/AArch64: disable CPU features detection #25901
   - Support C++20 standard #26590
-
+  - Internal C API cleanup and back-ports for 5.x.
 
 - Core Module:
   - Extended LUT for FP16 support #25787.
@@ -61,6 +61,7 @@ New Year update for OpenCV 4.x has been released.
   - Leaky RELU support for TFLite #26132.
   - Use run-time dispatcher for Winograd #26155
   - Faster implementation of blobFromImages for cpu nchw output #26127
+  - DNN optimization with RISC-V RVV #25883.
 
 - Objdetect module:
   - Properly check markers when none are provided #25938.
@@ -104,7 +105,6 @@ New Year update for OpenCV 4.x has been released.
 
 - Features2d:
   - Fixed out of bounds access in SIFT #26148
-  - 
 
 - G-API module:
   - Fixed input buffer read overflow in vectorized G-API convertTo implementation #25780.
@@ -113,12 +113,11 @@ New Year update for OpenCV 4.x has been released.
   - G-API: Introduce level optimization flag for ONNXRT backend #26293
 
 - Optimizations:
-  - Own vectorized version of v_exp #24941, v_log #25781, v_erf #25872, v_sin and v_cos #25892, 
   - New FastCV-based HAL for Qualcomm SoCs (`-DWITH_FASTCV=ON` CMake option) #26556, #26617, 26619, 26621. 
+  - Own vectorized version of v_exp #24941, v_log #25781, v_erf #25872, v_sin and v_cos #25892, 
   - KleidiCV HAL for ARM updated to KleidiCV 0.3 #26623.
   - Initial version of HAL for RISC-V RVV 1.0 and RISC-V RVV 0.7.1 extensions #26216, #26624, 26675.
   - Use LMUL=2 in the RISC-V Vector (RVV) backend of Universal Intrinsic. #26318
-  - DNN optimization with RISC-V RVV #25883.
   - More functions in NDSRVP HAL for RISC-V P extension #25786, #26088, #26364.
   - Updated built-in IPP to version 2021.12. Fixed build issues with old and new Intel IPP layouts #25773
 
@@ -133,14 +132,15 @@ New Year update for OpenCV 4.x has been released.
 
 - OpenCV.js
   - Extended API white-list and added more tests #26387 
-  - Multiple test improvements #25732, #25757, #25961
   - Split white-list per module. Added opportunity to cover opencv_contrib modules #25986
   - Fix incorrect string format in js build script #26374
   - Emscripten build fixes with SIMD intrinsics #26537
   - Added more public types for USAC support #26638
   - Rename Mat::clone binding because it is used in Emscripten #26643
   - Fixed C preprocessor stringification #26644
-  - Fix enum generation issues #26147.
+  - Fix enum generation issues #26147
+  - Multiple test improvements #25732, #25757, #25961
+
     
 # version:5.0-alpha
 
