@@ -11,6 +11,7 @@ New Year update for OpenCV 4.x has been released.
 
 - Generic:
   - RISC-V/AArch64: disable CPU features detection #25901
+  - Support C++20 standard #26590
 
 
 - Core Module:
@@ -24,6 +25,8 @@ New Year update for OpenCV 4.x has been released.
   - Fixed result offset in minMaxIdx with HAL in some cases #26080
   - Replace C++ operators with wrapper functions on universal intrinsics backends #26109
   - Extended cv::TickMeter #26212
+  - Rewrote OpenCL-OpenGL-interop device discovery routine without extensions and with Apple support #26281
+  - Added int64 data type support for FileStorage #26434
 
 - Calib3d module:
   - Multiple chessboard detector improvements #25427, #25807, #25991, 26014
@@ -31,6 +34,7 @@ New Year update for OpenCV 4.x has been released.
   - Fixed Rodrigues CV_32F and CV_64F type mismatch in projectPoints #25824
   - Added fisheye::distort with non-identity projection matrix #25943
   - SQPnP solver updates #26219
+  - calib3d: fix vector access in USAC #26530
 
 - Imgproc Module:
   - Fixed bug in contours approximation #25672
@@ -55,19 +59,23 @@ New Year update for OpenCV 4.x has been released.
   - Added ONNX TopK #23279
   - Fixed buffer allocation in einsum (fixed random crash on 32-bit platforms) #26059
   - Leaky RELU support for TFLite #26132.
+  - Use run-time dispatcher for Winograd #26155
+  - Faster implementation of blobFromImages for cpu nchw output #26127
 
 - Objdetect module:
   - Properly check markers when none are provided #25938.
+  - Fix invalid vector access in QR de/encoder #26532
 
 - Highgui module:
   - New Highgui backend on top of Framebuffer #25661
   - Fixed HWND_TOP widnowss handling on Windows #25836
   - [GSoC] Added OpenGL support with GTK3 #25822
   - Several OpenGL related fixed on Linux #25865, #22836
+  - Cocoa/highgui: fix leak in cvGetWindowRect_COCOA #26625
 
 - Imgcodecs module:
-  - [GSoC] New API for Animations with WEBP, AVIF and Animated PNG support.
-  - [GSoC] Experimental GIF read & write support with `imreadmulti` & `imwritenulti`.
+  - [GSoC] New API for Animations with WEBP, AVIF and Animated PNG support #25608, #25715.
+  - [GSoC] Add GIF decode and encode for imgcodecs #25691
   - Initial RGB layout support in imread and imdecode #25809
   - Fixed imread output type for some cases #25703
   - Fixed file descriptor leak in HDR decoder #25838
@@ -76,14 +84,20 @@ New Year update for OpenCV 4.x has been released.
   - Fixed Bayer2Gray SIMD for U8 #25968
   - Avoid uninitialized value read in AVIF #26084
   - Implemented imencodemulti() #26211
+  - Fixed compatibility with different OpenEXR versions #26478.
 
 - VideoIO module:
-  - Bug fixes foe native video encoding on Android #25716.
+  - Added VideoCapture constructor for in-memory data stream #25584
+  - Bug fixes for native video encoding on Android #25716.
   - Added BGRA streams support in GStreamer back-end #25602.
   - Updated materials for Orbbec cameras support #25813, #25845, 25907
   - Fixed cv::VideoWriter with FFmpeg timestamps encapsulation #25874
   - Fixed memory leak in Dshow back-end #26045
   - Fix V4L NV12 color conversion #26081
+  - Android native camera feature enhancements #26627
+  - AndroidMediaNdkCapture pixel format enhancement #26656
+  - Fix VideoCapture fails to read single image with digits in name #26637
+  - videoio: fixed writer setProperty with FFmpeg plugin #26652
 
 - Video module:
   - Fixed VitTrack in the case where crop size grows until out-of-memory when the input is black #25771
@@ -100,23 +114,34 @@ New Year update for OpenCV 4.x has been released.
 
 - Optimizations:
   - Own vectorized version of v_exp #24941, v_log #25781, v_erf #25872, v_sin and v_cos #25892, 
-  - New FastCV-based HAL for Qualcomm SoCs (`-DWITH_FASTCV=ON` CMake option). 
-  - KleidiCV HAL for ARM updated to KleidiCV 0.3.
-  - Initial version of HAL for RISC-V RVV 1.0 and RISC-V RVV 0.7.1 extensions #26216.
+  - New FastCV-based HAL for Qualcomm SoCs (`-DWITH_FASTCV=ON` CMake option) #26556, #26617, 26619, 26621. 
+  - KleidiCV HAL for ARM updated to KleidiCV 0.3 #26623.
+  - Initial version of HAL for RISC-V RVV 1.0 and RISC-V RVV 0.7.1 extensions #26216, #26624, 26675.
+  - Use LMUL=2 in the RISC-V Vector (RVV) backend of Universal Intrinsic. #26318
   - DNN optimization with RISC-V RVV #25883.
-  - More functions in NDSRVP HAL for RISC-V P extension #25786, #26088.
+  - More functions in NDSRVP HAL for RISC-V P extension #25786, #26088, #26364.
   - Updated built-in IPP to version 2021.12. Fixed build issues with old and new Intel IPP layouts #25773
 
 - Platforms:
   - HWAsan support on Android #25746
   - Several CUDA fixes for old GPUs without FP16 support #25880
   - Added getStdAllocator() to cv::cuda::GpuMat #25978
+  - Updated NPP calls to use the new NppStreamContext API if available #26245
+  - More convenient GpuMatND constructor #26472
+  - Added run-time GPU check to haveCUDA #26164.
   - Add support for QNX #25832
 
 - OpenCV.js
+  - Extended API white-list and added more tests #26387 
   - Multiple test improvements #25732, #25757, #25961
   - Split white-list per module. Added opportunity to cover opencv_contrib modules #25986
-
+  - Fix incorrect string format in js build script #26374
+  - Emscripten build fixes with SIMD intrinsics #26537
+  - Added more public types for USAC support #26638
+  - Rename Mat::clone binding because it is used in Emscripten #26643
+  - Fixed C preprocessor stringification #26644
+  - Fix enum generation issues #26147.
+    
 # version:5.0-alpha
 
 *December, 2024*
