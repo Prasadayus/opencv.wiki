@@ -40,6 +40,7 @@
     - [[Evolution Proposals|Evolution-Proposals]]
     - [[Contributors]]
     - [[Meeting notes|Meeting_notes]]
+        - [[2025]]
         - [[2024]]
         - [[2023]]
     - [[QA for OpenCV|QA_in_OpenCV]]
