@@ -144,6 +144,128 @@ New Year update for OpenCV 4.x has been released.
   - Fix enum generation issues [#26147](https://github.com/opencv/opencv/issues/26147)
   - Multiple test improvements [#25732](https://github.com/opencv/opencv/issues/25732), [#25757](https://github.com/opencv/opencv/issues/25757), [#25961](https://github.com/opencv/opencv/issues/25961)
 
+### Contributors
+
+<details>
+<summary>contributors</summary>
+
+```
+git shortlog --no-merges -ns 4.10.0..4.11.0
+    57	Alexander Smorkalov
+    34	Maksim Shabunin
+    25	Vincent Rabaud
+    16	Rostislav Vasilikhin
+    15	Suleyman TURKMEN
+    13	Kumataro
+    12	Letu Ren
+    10	Yuantao Feng
+    9	Maxim Smolskiy
+     8	Dmitry Kurtaev
+     8	Alexander Lyulkov
+     7	Liutong HAN
+     7	kallaballa
+     5	Alexander Alekhin
+     5	Wanli
+     4	FantasqueX
+     4	cudawarped
+     3	Abduragim Shtanchaev
+     3	Rüdiger Ihle
+     2	Amir Hassan
+     2	Hao Chen
+     2	Junyan721113
+     2	KangJialiang
+     2	Manolis Lourakis
+     2	Maxim Milashchenko
+     2	Pierre Chatelier
+     2	chacha21
+     2	eplankin
+     2	ericmariasis
+     2	richard28039
+     2	zihaomu
+     1	Alberto Zurini
+     1	Alessandro de Oliveira Faria (A.K.A.CABELO)
+     1	Alexander Panov
+     1	Aliaksei Urbanski
+     1	Andy-SAKN
+     1	Arvind Iyer
+     1	Aven
+     1	Billy Robert O'Neal III
+     1	CSBVision
+     1	Christine Poerschke
+     1	Corentin Noël
+     1	Dan Mašek
+     1	Daniele Affinita
+     1	Dietmar Schabus
+     1	Dmitry Yurov
+     1	HAN Liutong
+     1	Hardik Kamboj
+     1	Ivan Afanasyev
+     1	James Choi
+     1	Javier Macias Sola
+     1	Karsten Wiese
+     1	Kimberly N. McGuire
+     1	Masahiro Ogawa
+     1	Miguel Daipré
+     1	Mikhail Khachayants
+     1	Mironov Arseny
+     1	MurtazaSaherwala
+     1	Neko Asakura
+     1	Nishanth
+     1	Octopus136
+     1	Onur Can KARAMAN
+     1	Oちゃん
+     1	Patrick Keane
+     1	Philip Lamb
+     1	Richard Barnes
+     1	Robert Lexmann
+     1	Robert Mitchell
+     1	Scott
+     1	Septimiu Neaga
+     1	ShengYu
+     1	Simon Kämpe
+     1	Skreg
+     1	Sourav Kumar
+     1	Super
+     1	TFiFiE
+     1	Thirumalai Nagalingam
+     1	Ujjayant Kadian
+     1	Vadim Levin
+     1	WU Jia
+     1	WangWeiLin-MV
+     1	Yang Chao
+     1	Yannis Guyon
+     1	Yoshiki Obinata
+     1	Zach Lowry
+     1	_Ayaka
+     1	adsha-quic
+     1	alex-urm
+     1	anandkaranubc
+     1	cDc
+     1	catree
+     1	fengyuentau
+     1	gblikas
+     1	george
+     1	inayd
+     1	j3knk
+     1	kaingwade
+     1	kozinove
+     1	lamiayous
+     1	llh721113
+     1	pasbi
+     1	penghuiho
+     1	quantizs
+     1	quic-apreetam
+     1	quic-xuezha
+     1	shengyu
+     1	shyama7004
+     1	stepkamipt
+     1	tingboliao
+     1	xkszltl
+     1	xndcn
+     1	武士风度的牛
+```
+
+</details>
     
 # version:5.0-alpha
 
