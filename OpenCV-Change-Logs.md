@@ -71,7 +71,7 @@ New Year update for OpenCV 4.x has been released.
 
 - Highgui module:
   - Added new Highgui backend on top of Framebuffer [#25661](https://github.com/opencv/opencv/issues/25661)
-  - Fixed HWND_TOP widnowss handling on Windows [#25836](https://github.com/opencv/opencv/issues/25836)
+  - Fixed HWND_TOP window handling on Windows [#25836](https://github.com/opencv/opencv/issues/25836)
   - [GSoC] Added OpenGL support with GTK3 [#25822](https://github.com/opencv/opencv/issues/25822)
   - Several OpenGL related fixed on Linux [#25865](https://github.com/opencv/opencv/issues/25865), [#22836](https://github.com/opencv/opencv/issues/22836)
   - Fixed leak in cvGetWindowRect_COCOA [#26625](https://github.com/opencv/opencv/issues/26625)
