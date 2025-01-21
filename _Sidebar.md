@@ -48,7 +48,7 @@
         - [[Writing performance tests|HowToWritePerfTests]]
         - [[CI configuration|CI-configuration]]
 - [[OpenCV GSoC | OpenCV_GSoC]]
+    - [[2025 Ideas List|GSoC_2025]]
     - [[2024 Ideas List|GSoC_2024]]
-    - [[2023 Ideas List|GSoC_2023]]
     - [[Our Application|OpenCV_GSoC_Application]]
 - [[Archive]]
