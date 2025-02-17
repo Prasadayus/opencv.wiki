@@ -1,1 +1,1 @@
-© Copyright 2024, OpenCV team
+© Copyright 2025, OpenCV team
