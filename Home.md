@@ -20,7 +20,7 @@ General resources
 Development
 -----------
 
-- **[[:computer: :camera: OpenCV GSoC Ideas List 2024 :computer: :movie_camera:  | GSoC_2024]]**
+- **[[:computer: :camera: OpenCV GSoC Ideas List 2025 :computer: :movie_camera:  | GSoC_2025]]**
 
 - Repositories:
     - [opencv](https://github.com/opencv/opencv) - main repository, contains core types and functions, stable algorithms, build scripts and tools
