@@ -2,6 +2,79 @@ Previous Change Logs:
 * [OpenCV v2.2-v4.10](OpenCV-Change-Logs-v2.2%E2%80%90v4.10)
 * [OpenCV v1.0-v2.1](OpenCV-Change-Logs-v1.0%E2%80%90v2.1)
 
+version:4.12.0
+--------------
+
+*June, 2025*
+
+Summer update for OpenCV 4.x in progress.
+
+- Core Module:
+  - Add CMake checks for getauxval and elf_aux_info for POWER 26798
+  - Fixed bug with int64 support for FileStorage #26846
+  - Fixed meanStdDev overflow for large images #26867
+  - Useed HAL for cv::mean function too #26895
+  - Vectorized cv::normalize / cv::norm #26885
+  - Enabled SIMD_SCALABLE for exp and sqrt #26886
+
+- Imgproc Module:
+  - Speed up and reduce memory consumption for findContours #26690
+  - Fixed integer overflow in HoughLinesProbabilistic with very large input images #26744
+  - Fixed several potential overflows in image warping ## 26765, 26776
+  - Improved robustness for ellipse fitting #26773
+  - Add cv::THRESH_DRYRUN flag to get adaptive threshold values without thresholding #26836
+
+- Calib3d module:
+  - Fixed inliers updating in homography estimation #26742
+  - solvePnPRansac implementation for the fisheye camera model #26669
+  - Fixed different marker ordering with findChessboardCornersSBWithMeta and CALIB_CB_LARGER flag.
+  - 
+
+- DNN Module:
+
+- Objdetect module:
+  - Fixed rotated aruco marker board generation #26753
+  - Fixed invalid vector access in QR de/encoder #26532
+
+- Photo Module:
+  - Added 16-bit support to fastNlMeansDenoising and updated tests #26831
+  - 
+
+- VideoIO Module:
+  - Fixed invalid custom FFmpeg options handling provided with environment variable #26793
+  - Fixed default cap_prop_orientation_auto behaviour #26800
+  - Improved camera opening performance when with DShow backed, if custom options are provided #26601
+  - Added zoom support into Android native camera capture #26837
+
+- Video Module:
+  - Added trackers factory with pre-loaded dnn models #26875
+
+- Imgcodecs:
+  - Added GIF decode and encode for imgcodecs ## 25691, 26859, 26738.
+  - Added animated WebP Support #25608
+  - Fixed AVIF linkage on Windows #26762
+  - Significantly improved PNG and Animated PNG files handing ## 26739, 26748, 26782, 26832, 26835, 26848, 26851, 26854, 26915
+  - Fixed memory leak in JpegXL decoder #26787
+  - Added support for cv::IMREAD_UNCHANGED and other ImreadFlags into JpegXL implementation #26788
+  - jpegxl: imdecode() directly read from memory #26844
+
+- Python & Java bindings:
+  - Updated predefined_types.py #26826
+  - Added bindings for animations #26813
+  - Fix wrong python type hints for cv::imread #26890
+  - Replaced `tostring()` and `fromstring()` call in tests and samples for compatibility with modern Python # 26932, 26949
+
+- Platforms support:
+  - Fixed Android build with Vulkan support #26765.
+  - Fixed VSX intrinsics (Power) implementation ## 26750, 26786
+  - Fixed build for openBSD #26803
+  - Switched to ARM KleidiCV 0.5 by default
+  - Initial support for Nvidia Blackwell GPU arch in CUDA #26820
+  - Fixed cv namespace dependency in Carotene HAL #26878
+  - Fix _DEBUG/NDEBUG handling across modules #26151
+  - Switched to statically linked FastCV #26917, fixed build issues for Linux and Android #
+
+
 version:4.11.0
 --------------
 
