@@ -5,7 +5,7 @@ Previous Change Logs:
 version:4.12.0
 --------------
 
-*June, 2025*
+*July, 2025*
 
 Summer update for OpenCV 4.x
 
@@ -42,6 +42,8 @@ Summer update for OpenCV 4.x
   - Added `cv::getClosestEllipsePoints` function to get the closest point on an ellipse [#26299](https://github.com/opencv/opencv/issues/26299)
   - Corrected IPP implementation for `cv::distanceTransform` results with single thread [#27432](https://github.com/opencv/opencv/issues/27432)
   - Fixed `cv::matchTemplate` with mask crash [#26703](https://github.com/opencv/opencv/issues/26703)
+  - Added diamond structuring element to morphology operations [#27441](https://github.com/opencv/opencv/issues/27441), [#27492](https://github.com/opencv/opencv/issues/27492)
+  - Improved `cv::intersectConvexConvex` accuracy in corner cases [#26974](https://github.com/opencv/opencv/issues/26974)
 
 - Calib3d module:
   - Fixed inliers updating in homography estimation [#26742](https://github.com/opencv/opencv/issues/26742)
@@ -62,14 +64,15 @@ Summer update for OpenCV 4.x
   - Reduced mumber of NHWC<->NCHW conversions in TFLite parser [#27307](https://github.com/opencv/opencv/issues/27307)
   - Added checks before getting latest pin in `Net::Impl::getLatestLayerPin` [#27353](https://github.com/opencv/opencv/issues/27353)
   - Added OpenVINO NPU support [#27363](https://github.com/opencv/opencv/issues/27363)
+  - Added more operations to CANN backend [#24756](https://github.com/opencv/opencv/issues/24756)
 
 - Objdetect module:
   - Extend ArUcoDetector to run multiple dictionaries in an efficient manner [#26934](https://github.com/opencv/opencv/issues/26934).
   - Fixed rotated aruco marker board generation [#26753](https://github.com/opencv/opencv/issues/26753)
   - Fixed incorrect Aruco marker detection near image edge [#26968](https://github.com/opencv/opencv/issues/26968)
   - Fixed invalid vector access in QR de/encoder [#26532](https://github.com/opencv/opencv/issues/26532)
-  - Fix QR code encoder with autoversion [#27244](https://github.com/opencv/opencv/issues/27244)
-  - Aded QRCode ECI encoding support [#24426](https://github.com/opencv/opencv/issues/24426)
+  - Fix QR code encoder with auto version [#27244](https://github.com/opencv/opencv/issues/27244)
+  - Aded QRCode ECI encoding support [#24426](https://github.com/opencv/opencv/issues/24426), [#27486](https://github.com/opencv/opencv/issues/27486)
   - Made ChAruco board consistency check optional [#26824](https://github.com/opencv/opencv/issues/26824)
 
 - Photo Module:
@@ -88,10 +91,8 @@ Summer update for OpenCV 4.x
   - Fixed `cv::VideoWriter` failure on writing colorless images [#27153](https://github.com/opencv/opencv/issues/27153)
   - Fixed Android setCameraIndex issue [#27419](https://github.com/opencv/opencv/issues/27419)
 
-- Video Module:
-  - Added trackers factory with pre-loaded dnn models [#26875](https://github.com/opencv/opencv/issues/26875)
-
 - Imgcodecs:
+  - Extended image I/O API with metadata support [#27499](https://github.com/opencv/opencv/pull/27499)
   - Added in-memory animation encoding and decoding [#27013](https://github.com/opencv/opencv/issues/27013)
   - Added hidden frame support for Animated PNG [#27127](https://github.com/opencv/opencv/issues/27127)
   - Added GIF decode and encode for imgcodecs [#25691](https://github.com/opencv/opencv/issues/25691), [#26971](https://github.com/opencv/opencv/issues/26971), [#26859](https://github.com/opencv/opencv/issues/26859), [#26738](https://github.com/opencv/opencv/issues/26738), [#26930](https://github.com/opencv/opencv/issues/26930), [#27081](https://github.com/opencv/opencv/issues/27081), [#27138](https://github.com/opencv/opencv/issues/27138), [#27296](https://github.com/opencv/opencv/issues/27296)
@@ -116,6 +117,9 @@ Summer update for OpenCV 4.x
   - Adding AddRgbFeature(), and improving robustness in `ComputeRgbDistance` [#26682](https://github.com/opencv/opencv/issues/26682)
   - Added MS Media Foundation availability check in G-API too [#27355](https://github.com/opencv/opencv/issues/27355)
 
+- Video Module:
+  - Added trackers factory with pre-loaded dnn models [#26875](https://github.com/opencv/opencv/issues/26875)
+
 - HAL:
   - Extracted HAL implementations as dedicated folder [#27252](https://github.com/opencv/opencv/issues/27252).
   - Implemented new HAL for RISC-V RVV 1.0 platforms, see all changes by [query](https://github.com/opencv/opencv/pulls?page=2&q=is%3Apr+is%3Aclosed+label%3Aoptimization+label%3A%22platform%3A+riscv%22+milestone%3A4.12.0)
@@ -127,7 +131,7 @@ Summer update for OpenCV 4.x
   - Added new HAL entries for cv::sum [#27346](https://github.com/opencv/opencv/issues/27346), copyTo with mask [#27162](https://github.com/opencv/opencv/issues/27162), cv::DFT and cv::DCT variations [#26865](https://github.com/opencv/opencv/issues/26865), convert with scale [#26804](https://github.com/opencv/opencv/issues/26804), cv::norm variations [#26804](https://github.com/opencv/opencv/issues/26804), minMaxIdx with step support [#26789](https://github.com/opencv/opencv/issues/26789), cv::calcHist [#27332](https://github.com/opencv/opencv/issues/27332), cv::pyrUp [#26958](https://github.com/opencv/opencv/issues/26958), more variations for cv::remap [#27119](https://github.com/opencv/opencv/issues/27119)
 
 - Python, Java and JavaScript bindings:
-  - Added conditional inclusion support to header parser [#27325](https://github.com/opencv/opencv/issues/27325), [#27393](https://github.com/opencv/opencv/issues/27393)
+  - Added conditional inclusion support to header parser [#27325](https://github.com/opencv/opencv/issues/27325), [#27393](https://github.com/opencv/opencv/issues/27393), [#27478](https://github.com/opencv/opencv/issues/27478)
   - Updated predefined_types.py [#26826](https://github.com/opencv/opencv/issues/26826)
   - Added bindings for animations [#26813](https://github.com/opencv/opencv/issues/26813)
   - Fix wrong python type hints for `cv::imread` [#26890](https://github.com/opencv/opencv/issues/26890)
@@ -137,6 +141,7 @@ Summer update for OpenCV 4.x
   - Fixed `std::vector<Point3f>` handling in JS wrappers [#27291](https://github.com/opencv/opencv/issues/27291)
   - Added `cv::VideoCapture` buffered stream constructor into Java [#27284](https://github.com/opencv/opencv/issues/27284), [#27421](https://github.com/opencv/opencv/issues/27421)
   - Extended bindings for `cv::HoughLinesWithAccumulator` [#27377](https://github.com/opencv/opencv/issues/27377)
+  - Fixed Kotlin 2.0 internal error for unsafe coercions [#26354](https://github.com/opencv/opencv/issues/26354)
 
 - Platforms support:
   - Fixed OpenBLAS detection on Linux [#27029](https://github.com/opencv/opencv/issues/27029)
@@ -152,6 +157,7 @@ Summer update for OpenCV 4.x
   - Switched to statically linked FastCV [#26917](https://github.com/opencv/opencv/issues/26917), [#27340](https://github.com/opencv/opencv/issues/27340) fixed build issues on Android [#27345](https://github.com/opencv/opencv/issues/27345)
   - Forced C++17 Standard for CUDA targets when CUDA Toolkit >=12.8 [#27112](https://github.com/opencv/opencv/issues/27112) [#27142](https://github.com/opencv/opencv/issues/27142)
   - Fixed build for Windows ARM64EC [#27416](https://github.com/opencv/opencv/issues/27416)
+  - Fixed filesystem support under Cygwin environment [#27484](https://github.com/opencv/opencv/issues/27484)
 
 version:4.11.0
 --------------
