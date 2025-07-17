@@ -122,7 +122,7 @@ Summer update for OpenCV 4.x
 
 - HAL:
   - Extracted HAL implementations as dedicated folder [#27252](https://github.com/opencv/opencv/issues/27252).
-  - Implemented new HAL for RISC-V RVV 1.0 platforms, see all changes by [query](https://github.com/opencv/opencv/pulls?page=2&q=is%3Apr+is%3Aclosed+label%3Aoptimization+label%3A%22platform%3A+riscv%22+milestone%3A4.12.0)
+  - Implemented new HAL for RISC-V RVV 1.0 platforms. See details in [blogpost](https://opencv.org/blog/introducing-hal-riscv-rvv-unleashing-the-power-of-risc-v-cpus-with-rvv-1-0/). See all changes by [query](https://github.com/opencv/opencv/pulls?page=2&q=is%3Apr+is%3Aclosed+label%3Aoptimization+label%3A%22platform%3A+riscv%22+milestone%3A4.12.0)
   - Refactored OpenVX implementation as HAL [#26903](https://github.com/opencv/opencv/issues/26903), [#26911](https://github.com/opencv/opencv/issues/26911), [#26907](https://github.com/opencv/opencv/issues/26907).
   - Partially refactored Intel IPP integration as HAL [#26880](https://github.com/opencv/opencv/issues/26880), [#27125](https://github.com/opencv/opencv/issues/27125), [#27128](https://github.com/opencv/opencv/issues/27128), [#27194](https://github.com/opencv/opencv/issues/27194), [#27213](https://github.com/opencv/opencv/issues/27213), [#27346](https://github.com/opencv/opencv/issues/27346). Further IPP conversion will be continued in the next releases
   - Fixed HALs dependency from thre `cv` namespace [#26878](https://github.com/opencv/opencv/issues/26878)
