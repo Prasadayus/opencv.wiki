@@ -44,6 +44,9 @@ cmake ..
 
 **Documentation:** https://docs.opencv.org/master/d4/d32/classcv_1_1__InputArray.html
 
+**Q:** _What is type of empty Mat, UMat, GpuMat?_
+**A:** Type of empty matrix is undefined. Some OpenCV functions clean output arrays with OutputArray::release(), and it makes the output array type undefined too. The only exceptions are: `copyTo` and `convertTo` methods of Mat, UMat, and GpuMat. The mentioned methods force output type even for empty matrix.
+
 # Hardware & OS
 
 TBD
