@@ -61,7 +61,7 @@ Summer update for OpenCV 4.x
   - Added fusion handler of conv+eltwise in case of multi-output node (i.e. Split) [#27326](https://github.com/opencv/opencv/issues/27326)
   - Added new ops import in TFLite parser: SUB, SQRT, DIV, NEG, SQUARED_DIFFERENCE, SUM [#27307](https://github.com/opencv/opencv/issues/27307)
   - Fxied scalars and 1d tensors support in  TFLite parser [#27307](https://github.com/opencv/opencv/issues/27307)
-  - Reduced mumber of NHWC<->NCHW conversions in TFLite parser [#27307](https://github.com/opencv/opencv/issues/27307)
+  - Reduced number of NHWC<->NCHW conversions in TFLite parser [#27307](https://github.com/opencv/opencv/issues/27307)
   - Added checks before getting latest pin in `Net::Impl::getLatestLayerPin` [#27353](https://github.com/opencv/opencv/issues/27353)
   - Added OpenVINO NPU support [#27363](https://github.com/opencv/opencv/issues/27363)
   - Added more operations to CANN backend [#24756](https://github.com/opencv/opencv/issues/24756)
@@ -158,6 +158,124 @@ Summer update for OpenCV 4.x
   - Forced C++17 Standard for CUDA targets when CUDA Toolkit >=12.8 [#27112](https://github.com/opencv/opencv/issues/27112) [#27142](https://github.com/opencv/opencv/issues/27142)
   - Fixed build for Windows ARM64EC [#27416](https://github.com/opencv/opencv/issues/27416)
   - Fixed filesystem support under Cygwin environment [#27484](https://github.com/opencv/opencv/issues/27484)
+
+### Contributors
+
+<details>
+<summary>contributors</summary>
+
+```
+git shortlog --no-merges -ns 4.11.0..4.12.0
+    58	Alexander Smorkalov
+    20	Kumataro
+    19	Yuantao Feng
+    17	Suleyman TURKMEN
+    16	Vincent Rabaud
+    14	Benjamin Knecht
+    14	shyama7004
+    12	Maksim Shabunin
+    12	天音あめ
+    10	Dmitry Kurtaev
+    10	GenshinImpactStarts
+    10	Maxim Smolskiy
+    10	MaximSmolskiy
+    10	Skreg
+    10	amane-ame
+     4	Alexander Alekhin
+     4	Liutong HAN
+     4	Pierre Chatelier
+     4	Souriya Trinh
+     4	fengyuentau
+     3	Kavyansh Tyagi
+     3	Letu Ren
+     3	Xue Zhang
+     3	adsha-quic
+     3	cudawarped
+     3	eplankin
+     3	utibenkei
+     2	Aakash Preetam
+     2	Abhishek Gola
+     2	Aditi Sharma
+     2	Brad Smith
+     2	Daniel
+     2	Martin Valgur
+     2	Myron Rodrigues
+     2	Rüdiger Ihle
+     2	leopardracer
+     2	quic-xuezha
+     2	ruisv
+     2	s-trinh
+     2	xaos-cz
+     1	Aditya Jha
+     1	Adrian Kretz
+     1	Alfred Wingate
+     1	Ali Saleem
+     1	Anastasiya Pronina
+     1	Anshuprem
+     1	Connor Baker
+     1	Dan Dennedy
+     1	Daniel Bermuth
+     1	Daniil Anufriev
+     1	Diego1V
+     1	FleeOvernight
+     1	Francisco Mónica
+     1	Frank Liu
+     1	FurkanTahaSaranda
+     1	Gianluca Nordio
+     1	Gou Minghao
+     1	Gursimar Singh
+     1	Horror Proton
+     1	Ivan Avdeev
+     1	JavaTypedScript
+     1	Johnny
+     1	Junrou Nishida
+     1	Kababey
+     1	Ken Shirriff
+     1	Liane Lin
+     1	Madan mohan Manokar
+     1	Maksym Ivashechkin
+     1	Malacath-92
+     1	Manolis Lourakis
+     1	Mark Harfouche
+     1	Martin
+     1	Maxim Evtush
+     1	Neko Asakura
+     1	Onuralp SEZER
+     1	RoshniUG
+     1	Ryan Wong
+     1	Scorpion1234567
+     1	Sergei Nikiforov
+     1	Snehasish Basu
+     1	Super
+     1	UnnamedOrange
+     1	Vadim Levin
+     1	Vadim Pisarevsky
+     1	Vidip Singh
+     1	Yannis Guyon
+     1	YooLc
+     1	chengolivia
+     1	dai-xin
+     1	fuder.eth
+     1	gaohaoyuan
+     1	iiiuhuy
+     1	kilavvy
+     1	krikera
+     1	kyler1cartesis
+     1	lawrencec98
+     1	lve-gh
+     1	nina16448
+     1	omahs
+     1	phanirithvij
+     1	sight
+     1	sirudoi
+     1	sssanjee-quic
+     1	sujal
+     1	tho
+     1	xi-guo
+     1	Øystein Walle
+```
+
+</details>
 
 version:4.11.0
 --------------
