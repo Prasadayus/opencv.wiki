@@ -213,7 +213,225 @@ New Year update for OpenCV 4.x has been released.
 
 ```
 git shortlog --no-merges -ns 4.12.0..4.13.0
-
+    87  Alexander Smorkalov
+    31  Kumataro
+    16  Vincent Rabaud
+    14  Dmitry Kurtaev
+     8  MaximSmolskiy
+     8  satyam yadav
+     7  Maxim Smolskiy
+     7  cudawarped
+     7  pratham-mcw
+     6  Ghazi-raad
+     6  Karnav Shah
+     6  Suleyman TURKMEN
+     4  Abhishek Gola
+     4  Pierre Chatelier
+     4  Yuantao Feng
+     4  happy-capybara-man
+     4  raimbekovm
+     3  Dmytro Dadyka
+     3  eplankin
+     3  ramukhsuya
+     3  utibenkei
+     2  Adrian Kretz
+     2  AdwaithBatchu
+     2  Alessandro de Oliveira Faria (A.K.A.CABELO)
+     2  Andrei Tamas
+     2  Anshu
+     2  ClaudioMartino
+     2  Madan mohan Manokar
+     2  Samaresh Kumar Singh
+     2  Stefania Hergane
+     2  Vadim Levin
+     2  harunresit
+     2  inventshah
+     2  kallaballa
+     1  0AnshuAditya0
+     1  Aakash Preetam
+     1  Abhishek Shinde
+     1  Aditya Jha
+     1  Akash A
+     1  Akash Arunkumar
+     1  Alessandro de Oliveira Faria (A.K.A. CABELO)
+     1  Alex
+     1  Alexander Alekhin
+     1  Anastasiya Pronina
+     1  Ansh Swaroop
+     1  Arsenii Rzhevskii
+     1  Atri Bhattacharya
+     1  Benjamin Buch
+     1  Brian Ferri
+     1  D00E
+     1  Dave Merchant
+     1  Dheeraj Alamuri
+     1  Dimitre
+    87  Alexander Smorkalov
+    31  Kumataro
+    16  Vincent Rabaud
+    14  Dmitry Kurtaev
+     8  MaximSmolskiy
+     8  satyam yadav
+     7  Maxim Smolskiy
+     7  cudawarped
+     7  pratham-mcw
+     6  Ghazi-raad
+     6  Karnav Shah
+     6  Suleyman TURKMEN
+     4  Abhishek Gola
+     4  Pierre Chatelier
+     4  Yuantao Feng
+     4  happy-capybara-man
+     4  raimbekovm
+     3  Dmytro Dadyka
+     3  eplankin
+     3  ramukhsuya
+     3  utibenkei
+     2  Adrian Kretz
+     2  AdwaithBatchu
+     2  Alessandro de Oliveira Faria (A.K.A.CABELO)
+     2  Andrei Tamas
+     2  Anshu
+     2  ClaudioMartino
+     2  Madan mohan Manokar
+     2  Samaresh Kumar Singh
+     2  Stefania Hergane
+     2  Vadim Levin
+     2  harunresit
+     2  inventshah
+     2  kallaballa
+     1  0AnshuAditya0
+     1  Aakash Preetam
+     1  Abhishek Shinde
+     1  Aditya Jha
+     1  Akash A
+     1  Akash Arunkumar
+     1  Alessandro de Oliveira Faria (A.K.A. CABELO)
+     1  Alex
+     1  Alexander Alekhin
+     1  Anastasiya Pronina
+     1  Ansh Swaroop
+     1  Arsenii Rzhevskii
+     1  Atri Bhattacharya
+     1  Benjamin Buch
+     1  Brian Ferri
+     1  D00E
+     1  Dave Merchant
+     1  Dheeraj Alamuri
+     1  Dimitre
+    87  Alexander Smorkalov
+    31  Kumataro
+    16  Vincent Rabaud
+    15  Maxim Smolskiy
+    14  Dmitry Kurtaev
+     8  satyam yadav
+     7  cudawarped
+     7  pratham-mcw
+     6  Ghazi-raad
+     6  Karnav Shah
+     6  Suleyman TURKMEN
+     4  Abhishek Gola
+     4  Pierre Chatelier
+     4  Yuantao Feng
+     4  happy-capybara-man
+     4  raimbekovm
+     3  Dmytro Dadyka
+     3  eplankin
+     3  ramukhsuya
+     3  utibenkei
+     2  Adrian Kretz
+     2  AdwaithBatchu
+     2  Alessandro de Oliveira Faria (A.K.A.CABELO)
+     2  Andrei Tamas
+     2  Anshu
+     2  ClaudioMartino
+     2  Madan mohan Manokar
+     2  Samaresh Kumar Singh
+     2  Stefania Hergane
+     2  Vadim Levin
+     2  harunresit
+     2  inventshah
+     2  kallaballa
+     1  0AnshuAditya0
+     1  Aakash Preetam
+     1  Abhishek Shinde
+     1  Aditya Jha
+     1  Akash A
+     1  Akash Arunkumar
+     1  Alessandro de Oliveira Faria (A.K.A. CABELO)
+     1  Alex
+     1  Alexander Alekhin
+     1  Anastasiya Pronina
+     1  Ansh Swaroop
+     1  Arsenii Rzhevskii
+     1  Atri Bhattacharya
+     1  Benjamin Buch
+     1  Brian Ferri
+     1  D00E
+     1  Dave Merchant
+     1  Dheeraj Alamuri
+     1  Dimitre
+     1  Fanchen Kong
+     1  Galina Bykova
+     1  Gursimar Singh
+     1  HARSH SUMAN
+     1  Haodi Yao
+     1  Haosonn
+     1  Ismail Abou Zeid
+     1  Jahnvi
+     1  Jay Pol
+     1  JayPol999
+     1  Jeremy Kruid
+     1  Jie Pan
+     1  Johnny
+     1  Jonas Perolini
+     1  Josua Rieder
+     1  Kai Pastor
+     1  Kavyansh Tyagi
+     1  Maksim Shabunin
+     1  Marius Wachtler
+     1  Muhammed Jaseem Pallikkal
+     1  Nadezhda Mizonova
+     1  Ola Olsson
+     1  Parth Parekh
+     1  Peter Rekdal Khan-Sunde
+     1  Quaylyn Rimer
+     1  Rita Melo
+     1  Sachin Shah
+     1  Sam Carlberg
+     1  SaraKuhnert
+     1  Shruti Arsode
+     1  Skreg
+     1  Stefan Dragnev
+     1  Timi
+     1  Uilian Ries
+     1  Vadim Pisarevsky
+     1  Victor Getmanskiy
+     1  Vladyslav Humennyy
+     1  Yan Wen
+     1  abhijeetraj10-web
+     1  ashish-sriram
+     1  damon-spacemit
+     1  ekharkov
+     1  fcmiron
+     1  hyarasi13
+     1  jmackay2
+     1  lebarsfa
+     1  nina16448
+     1  nishith-fujitsu
+     1  omaraziz255
+     1  penghuiho
+     1  rowdha fakier
+     1  s-trinh
+     1  shubham khatri
+     1  sinkboy-chen
+     1  sirudoi
+     1  underdevelopedprefrontalcortex
+     1  victorget
+     1  xaos-cz
+     1  xcm4
+     1  xybuild
+     1  zdenyhraz
 ```
 
 </details>
