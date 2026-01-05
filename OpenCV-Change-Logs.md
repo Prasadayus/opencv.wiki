@@ -9,6 +9,9 @@ version:4.13.0
 
 New Year update for OpenCV 4.x has been released.
 
+- CVBenchmark
+    - An unbiased CPU benchmark by OpenCV (https://github.com/opencv/cvbenchmark) that provides an evaluation of different CPUs in real-world computer vision and AI workloads is released.
+
 - Core module:
     - Modified Input/OutputArray methods to handle 'std::vector<T>' or 'std::vector<std::vector<T>>' in more accurate way [#28242](https://github.com/opencv/opencv/issues/28242)
     - Made `cuda::GpuMatND` compatible with InputArray/OutputArray [#23913](https://github.com/opencv/opencv/issues/23913)
