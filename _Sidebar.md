@@ -40,6 +40,7 @@
     - [[Evolution Proposals|Evolution-Proposals]]
     - [[Contributors]]
     - [[Meeting notes|Meeting_notes]]
+        - [[2026]]
         - [[2025]]
         - [[2024]]
         - [[2023]]
