@@ -2,7 +2,7 @@
 This page is just links to each year's OpenCV GSoC page
 
 ## Idea Page for Each Year:
-* [[2025|GSoC_2026]]
+* [[2026|GSoC_2026]]
 * [[2025|GSoC_2025]]
 * [[2024|GSoC_2024]]
 * [[2023|GSoC_2023]]
