@@ -4,6 +4,7 @@ h3. Leadership meeting
 
  * Gary Bradski
  * Satya Mallick
+ * Anna Kogan
  * Yu Shiqi
  * Alexander Smorkalov
  * Vadim Pisarevsky
