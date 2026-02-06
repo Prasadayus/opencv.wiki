@@ -39,7 +39,7 @@ New Year update for OpenCV 4.x has been released.
     - Improved near-zero convexity handling in `cv::convexHull` [#28043](https://github.com/opencv/opencv/issues/28043)
     - Kept `cv::convexHull` output indices monotone if possible [#28163](https://github.com/opencv/opencv/issues/28163)
     - Fixed overflow in connected components [#27582](https://github.com/opencv/opencv/issues/27582)
-    - Corrected `cv::minAreaRect` to follow documentation (force angle to range [-90, 0)) [#28051](https://github.com/opencv/opencv/issues/28051)
+    - Corrected `cv::minAreaRect` to follow documentation (force angle to range [-90, 0)) [#28051](https://github.com/opencv/opencv/issues/28051). Versions of OpenCV with different angle range are 4.5.1-4.12.0. Expected angle range documented first time in 4.12.0 release.
     - Increased minAreaRect accuracy with doubles [#28149](https://github.com/opencv/opencv/issues/28149)
     - Added `cv::CLAHE::BitShift` option [#28014](https://github.com/opencv/opencv/issues/28014)
     - Fixed `cv::minEnclosingCircle` [#27904](https://github.com/opencv/opencv/issues/27904), [#27914](https://github.com/opencv/opencv/issues/27914)
