@@ -47,7 +47,7 @@ cmake ..
 **Q:** _What is type of empty Mat, UMat, GpuMat?_  
 **A:** Type of empty matrix is undefined. Some OpenCV functions clean output arrays with OutputArray::release(), and it makes the output array type undefined too. The only exceptions are: `copyTo` and `convertTo` methods of Mat, UMat, and GpuMat. The mentioned methods force output type even for empty matrix.
 
-**Q:** _What if OpenCV function input contains NaN, Inf or some other not valid values?_
+**Q:** _What if OpenCV function input contains NaN, Inf or some other not valid values?_  
 **A:** OpenCV uses "garbage in - garbage out" principle. OpenCV implementation ignores invalid or inconsistent input and produce some result, if it's feasible without exceptions. For example, division by zero or square root of negative value in the function implementation may produce Nan/Inf. Nan/Inf as input may give different result depending on platform. So library user is generally responsible for input validation of complex algorithms. There are several exceptions of the principle:
 1. OpenCV validates input data types, sizes, emptiness, minimal amount of input points, etc and throws exceptions. It's needed to highlight coding mistakes or obviously incorrect algorithm usage.
 2. OpenCV checks NaNs/Infs, out-of-bound values, if the output of the function is used for further memory addressing.
