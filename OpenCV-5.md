@@ -53,7 +53,7 @@ A large-scale cleanup was carried out to shed technical debt accumulated over th
   that were outdated or redundant have been removed. The remaining samples have been
   substantially revised.
 
-See also [#29195](https://github.com/opencv/opencv/issues/29195)
+See also [#25007](https://github.com/opencv/opencv/issues/25007)
 
 ---
 
