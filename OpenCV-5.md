@@ -9,7 +9,7 @@ continuously backported to 5.x.
 
 OpenCV 5.0 takes the best and most commonly used parts of OpenCV 4.x, adds new
 features, removes obsolete functionality and introduces a few (not many) of API changes.
-If you are migrating an existing project, see the [Migration Guide](MIGRATION-4-to-5.md) for a
+If you are migrating an existing project, see the [Migration Guide](OpenCV-4-to-5-migration) for a
 full list of breaking changes and recommended upgrade paths.
 
 ---
@@ -220,4 +220,4 @@ Work is still ongoing in 5.0. **[TBD: link to new documentation site, screenshot
 
 ---
 
-*For migration guidance from OpenCV 4.x to 5.x, see [MIGRATION-4-to-5.md](MIGRATION-4-to-5.md).*
+*For migration guidance from OpenCV 4.x to 5.x, see [Migration Guide](OpenCV-4-to-5-migration).*
