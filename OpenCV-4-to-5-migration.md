@@ -75,7 +75,7 @@ shows where each piece of functionality now lives.
 | Camera calibration (`calibrateCamera`, `stereoCalibrate`, etc.) | `calib3d` | `calib` |
 | Stereo (`StereoBM`, `StereoSGBM`, `reprojectImageTo3D`, etc.) | `calib3d` | `stereo` |
 | Geometry (`findHomography`, `solvePnP`, `estimateAffine*`, `triangulatePoints`, etc.) | `calib3d` | `geometry` |
-| Convex hull, Delaunay (formerly imgproc) | `imgproc` | `geometry` |
+| Computational geomtry (`convHull`, `Delaunay` etc.) | `imgproc` | `geometry` |
 
 **C++ — the easy path:** the legacy header `opencv2/calib3d.hpp` is still provided
 and simply includes `opencv2/geometry.hpp`, `opencv2/calib.hpp` and
@@ -267,6 +267,8 @@ cv::Mat m(v);
 Code that checks `.rows` or `.cols` directly on a vector-backed Mat may need to be
 updated to use `.total()` instead, which returns the number of elements in both cases.
 
+Also, note that `m.at<float>(i)`, where `0 <= i < m.total()` works correctly in both 4.x and 5.x.
+
 To check whether a matrix is empty (as opposed to a 0D scalar), use `mat.empty()`
 rather than checking `total() == 0` — both are equivalent, but `empty()` is clearer.
 
@@ -285,7 +287,7 @@ accessor continues to work as before; `MatSize` is available as an alias for sou
 compatibility. New code should prefer `MatShape` directly.
 
 ```cpp
-// Before
+// Before and also After
 cv::MatSize sz = m.size;
 
 // After — preferred for new code
@@ -322,6 +324,21 @@ switch (mat.depth()) {
 `CV_Bool` matrices can now be used as masks wherever a `CV_8U` or `CV_8S` mask was
 previously accepted.
 
+`cv::bfloat` is added in addition to `cv::hfloat`. It can be converted to and from `float`. Also, there are universal intrinsics (that work on any platform) to load with expansion and store with compression `bfloat` values:
+
+```
+v_float32 vx_load_expand(const bfloat* data);
+void v_pack_store(bfloat* data, v_float32 vec);
+```
+
+or you can convert the whole mat/tensor to/from bfloat (as well as all the other newly added data types):
+
+```
+Mat bfloat_mat({N, C, H, W}, CV_16BF, data);
+Mat fmat;
+bfloat_mat.convertTo(fmat, CV_32F);
+```
+
 ---
 
 ## 5. DNN module
@@ -346,7 +363,7 @@ If you need to force a specific engine:
 ```python
 # Python — force a specific engine
 net = cv2.dnn.readNetFromONNX("model.onnx", engine=cv2.dnn.ENGINE_CLASSIC)
-net = cv2.dnn.readNetFromONNX("model.onnx", engine=cv2.dnn.ENGINE_NEW)
+net = cv2.dnn.readNetFromONNX("model.onnx", engine=cv2.dnn.ENGINE_ORT)
 ```
 
 ```cpp
@@ -360,12 +377,12 @@ The engine can also be controlled without code changes via the
 OPENCV_FORCE_DNN_ENGINE=1  # classic engine
 OPENCV_FORCE_DNN_ENGINE=2  # new engine (error if model unsupported)
 OPENCV_FORCE_DNN_ENGINE=3  # auto / default
-OPENCV_FORCE_DNN_ENGINE=4  # ONNX Runtime
+OPENCV_FORCE_DNN_ENGINE=4  # ONNX Runtime (ORT)
 ```
 
 The new engine currently runs on **CPU only**. If you rely on GPU inference, force
 the classic engine or build with ONNX Runtime and NVIDIA execution providers
-(`-DWITH_ONNXRUNTIME=ON -DDOWNLOAD_ONNXRUNTIME_GPU=ON`).
+(`cmake -DWITH_ONNXRUNTIME=ON -DDOWNLOAD_ONNXRUNTIME_GPU=ON ... <opencv_source_dir>`).
 
 ---
 
