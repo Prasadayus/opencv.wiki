@@ -1,5 +1,3 @@
-# Migrating from OpenCV 4.x to OpenCV 5.0
-
 This guide covers the breaking changes and API differences introduced in OpenCV 5.0.
 Most existing code will require only minor adjustments; the sections below walk through
 each affected area with before/after examples.
