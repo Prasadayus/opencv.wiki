@@ -23,7 +23,7 @@ full list of breaking changes and recommended upgrade paths.
 * **Python 2 support has been removed.** OpenCV now requires Python 3.6 or later, and
   only Python 3 bindings are built and distributed.
 
-### Big OpenCV cleanup (#25007)
+### Big OpenCV cleanup
 
 A large-scale cleanup was carried out to shed technical debt accumulated over the years:
 
@@ -52,6 +52,8 @@ A large-scale cleanup was carried out to shed technical debt accumulated over th
 * **Samples cleanup.** About 50% of C++ samples and a small number of Python samples
   that were outdated or redundant have been removed. The remaining samples have been
   substantially revised.
+
+See also issue [#29195](https://github.com/opencv/opencv/issues/29195)
 
 ---
 
