@@ -1,5 +1,3 @@
-# OpenCV 5.0
-
 This page describes new features and other notable changes in OpenCV 5.0.
 
 ## A note on 4.x and 5.x branches
