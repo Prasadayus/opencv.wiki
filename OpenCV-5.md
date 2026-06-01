@@ -118,6 +118,8 @@ See also [#25007](https://github.com/opencv/opencv/issues/25007)
   are not yet rendered correctly — Harfbuzz integration is needed for that —
   and color emoji are not supported by the STB engine.
 
+* *Faster TRUCO contour extraction algorithm.** There is a new 'Threaded Raster Unrestricted Contour Ownership' algorithm  has been contributed by the algorithm author, prof. Salinas [#28773](https://github.com/opencv/opencv/pull/28773). It's several times faster than the previous `cv::findContours()` implementation. `cv::findContours()` uses TRUCO automatically whenever possible.
+
 ---
 
 ## Radically revised DNN module
@@ -126,8 +128,8 @@ The DNN module has seen the largest set of changes since OpenCV 4.x.
 
 * **New inference engine.** A new engine now coexists with the classic one. It provides
   much better support for dynamic shapes, subgraphs and other modern ONNX features, covering
-  approximately 75% of the ONNX specification — a substantial improvement over OpenCV
-  4.x, which covers less than 25%.
+  over 80% of the ONNX specification — a substantial improvement over OpenCV
+  4.x, which covers less than 23%.
 
 * **Engine selection.** `cv::dnn::readNet()`, `cv::dnn::readNetFromONNX()` etc. accept
   a new `int engine = ENGINE_AUTO` parameter.
