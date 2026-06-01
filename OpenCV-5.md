@@ -118,7 +118,7 @@ See also [#25007](https://github.com/opencv/opencv/issues/25007)
   are not yet rendered correctly — Harfbuzz integration is needed for that —
   and color emoji are not supported by the STB engine.
 
-* *Faster TRUCO contour extraction algorithm.** There is a new 'Threaded Raster Unrestricted Contour Ownership' algorithm  has been contributed by the algorithm author, prof. Salinas [#28773](https://github.com/opencv/opencv/pull/28773). It's several times faster than the previous `cv::findContours()` implementation. `cv::findContours()` uses TRUCO automatically whenever possible.
+* **Faster TRUCO contour extraction algorithm.** There is a new 'Threaded Raster Unrestricted Contour Ownership' algorithm  has been contributed by the algorithm author, prof. Salinas [#28773](https://github.com/opencv/opencv/pull/28773). It's several times faster than the previous `cv::findContours()` implementation. `cv::findContours()` uses TRUCO automatically whenever possible.
 
 ---
 
