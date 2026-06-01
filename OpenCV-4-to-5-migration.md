@@ -442,7 +442,7 @@ warp output pixel-by-pixel against stored references, update those baselines.
 
 ## 7. Video I/O module
 
-### VideoCapture::get() return value for unsupported properties (#21337)
+### VideoCapture::get() return value for unsupported properties ([#21337](https://github.com/opencv/opencv/pull/21337))
 
 In OpenCV 4.x, `VideoCapture::get()` returned `0` when a property is not supported
 by the current backend. This was ambiguous: `0` is also a valid value for many
