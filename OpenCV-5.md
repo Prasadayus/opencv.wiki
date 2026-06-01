@@ -2,8 +2,8 @@ This page describes new features and other notable changes in OpenCV 5.0.
 
 ## A note on 4.x and 5.x branches
 
-OpenCV maintains two active development branches: the previous stable **4.x** branch and the
-new, now also stable, **5.x** branch where most of the latest functionality will be put to.
+OpenCV maintains two active development branches: the previous stable **4.x** branch and
+**5.x** branch (now also stable) where most of the latest functionality will be put to.
 Many improvements — performance optimizations, new codec support, SIMD and HAL work —
 have been developed in 4.x and continuously backported to 5.x.
 
