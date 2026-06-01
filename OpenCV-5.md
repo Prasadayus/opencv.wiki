@@ -178,8 +178,9 @@ legacy C API. The former `calib3d` module has been split into `geometry`, `calib
 * **USAC framework** is now the default backend for all robust estimation algorithms:
   homography, essential and fundamental matrix estimation, PnP solvers and more.
   Compared to classic RANSAC, USAC delivers significantly better results on noisy
-  datasets thanks to its modular design — flexible sampling strategies (PROSAC, NAPSAC,
-  Progressive-NAPSAC), scoring methods (MSAC, MAGSAC++, LMeds), local optimization
+  datasets thanks to the advanced set of components it puts together into the robust pipelines:
+  flexible sampling strategies (PROSAC, NAPSAC, Progressive-NAPSAC),
+  scoring methods (MSAC, MAGSAC++, LMeds), local optimization
   (LO-RANSAC, GC-RANSAC) and early termination via SPRT verification. Parallel
   execution across multiple threads is also supported. See the
   [USAC tutorial](https://docs.opencv.org/5.x/de/d3e/tutorial_usac.html) for details.
