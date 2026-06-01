@@ -19,7 +19,7 @@ full list of breaking changes and recommended upgrade paths.
 ### General changes
 
 * **C++17** is now the minimum required C++ standard. OpenCV is built with C++17 by
-  default; compatibility with C++20 and C++23 is planned for subsequent releases.
+  default; it should be compatible with the newer standards as well.
 * **Python 2 support has been removed.** OpenCV now requires Python 3.6 or later, and
   only Python 3 bindings are built and distributed.
 
