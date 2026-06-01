@@ -180,7 +180,7 @@ legacy C API. The former `calib3d` module has been split into `geometry`, `calib
   Compared to classic RANSAC, USAC delivers significantly better results on noisy
   datasets thanks to the advanced set of components it puts together into the robust pipelines:
     * flexible sampling strategies (PROSAC, NAPSAC, Progressive-NAPSAC),
-    * scoring methods (MSAC, MAGSAC++, LMeds)\
+    * scoring methods (MSAC, MAGSAC++, LMeds)
     * local optimization (LO-RANSAC, GC-RANSAC)
     * and early termination via SPRT verification.
 
