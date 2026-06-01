@@ -183,6 +183,7 @@ legacy C API. The former `calib3d` module has been split into `geometry`, `calib
     * scoring methods (MSAC, MAGSAC++, LMeds)\
     * local optimization (LO-RANSAC, GC-RANSAC)
     * and early termination via SPRT verification.
+
   Parallel execution across multiple threads is also supported. See the
   [USAC tutorial](https://docs.opencv.org/5.x/de/d3e/tutorial_usac.html) for details.
 
