@@ -43,7 +43,7 @@ set(CMAKE_CXX_STANDARD 11)
 set(CMAKE_CXX_STANDARD 17)
 ```
 
-**Compiler minimum versions:** GCC 8, Clang 9, MSVC 2017 (19.14) or later.
+**Compiler minimum versions:** GCC 8 (or 7.x with some caveats), Clang 9, MSVC 2017 (19.14) or later.
 
 Python 2 is no longer supported. Use Python 3.6 or later.
 
