@@ -326,14 +326,14 @@ previously accepted.
 
 `cv::bfloat` is added in addition to `cv::hfloat`. It can be converted to and from `float`. Also, there are universal intrinsics (that work on any platform) to load with expansion and store with compression `bfloat` values:
 
-```
+```cpp
 v_float32 vx_load_expand(const bfloat* data);
 void v_pack_store(bfloat* data, v_float32 vec);
 ```
 
 or you can convert the whole mat/tensor to/from bfloat (as well as all the other newly added data types):
 
-```
+```cpp
 Mat bfloat_mat({N, C, H, W}, CV_16BF, data);
 Mat fmat;
 bfloat_mat.convertTo(fmat, CV_32F);
