@@ -25,7 +25,8 @@ each affected area with before/after examples.
 6. [Imgproc: behavior changes](#6-imgproc-behavior-changes)
    - [Nearest-neighbor resize](#nearest-neighbor-resize)
    - [Accelerated warping](#accelerated-warping)
-7. [Python bindings](#7-python-bindings)
+7. [Video I/O module](#7-video-i/o-module)
+8. [Python bindings](#8-python-bindings)
 
 ---
 
@@ -439,7 +440,45 @@ warp output pixel-by-pixel against stored references, update those baselines.
 
 ---
 
-## 7. Python bindings
+## 7. Video I/O module
+
+### VideoCapture::get() return value for unsupported properties (#21337)
+
+In OpenCV 4.x, `VideoCapture::get()` returned `0` when a property is not supported
+by the current backend. This was ambiguous: `0` is also a valid value for many
+properties (e.g. `CAP_PROP_AUTO_EXPOSURE` set to off), making it impossible to
+reliably distinguish "unsupported" from "supported but zero".
+
+In OpenCV 5.0, unsupported properties return `-1`. If your code checks the return
+value of `get()` to detect unsupported properties, update the check accordingly.
+Use `< 0` rather than `== -1` to future-proof against additional special negative
+values that may be introduced later.
+
+```cpp
+// Before — unreliable, 0 is also a valid property value
+double val = cap.get(CAP_PROP_AUTOFOCUS);
+if (val == 0) {
+    // could be "unsupported" or "autofocus off"
+}
+
+// After
+double val = cap.get(CAP_PROP_AUTOFOCUS);
+if (val < 0) {
+    // property is not supported by this backend
+}
+```
+
+```python
+# Python
+val = cap.get(cv2.CAP_PROP_AUTOFOCUS)
+if val < 0:
+    # property is not supported by this backend
+    pass
+```
+
+---
+
+## 8. Python bindings
 
 A summary of Python-specific points:
 
