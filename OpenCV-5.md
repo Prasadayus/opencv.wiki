@@ -62,14 +62,14 @@ See also [#25007](https://github.com/opencv/opencv/issues/25007)
 * **Extended set of data types.** In addition to the types available in OpenCV 4.x
   (`CV_8U`, `CV_8S`, `CV_16U`, `CV_16S`, `CV_32S`, `CV_32F`, `CV_64F`, `CV_16F`),
   OpenCV 5.x introduces:
-  * `CV_16BF` — bfloat16
-  * `CV_32U` — uint32
-  * `CV_64U` — uint64
-  * `CV_64S` — int64
-  * `CV_Bool` — boolean (1 byte per value; any non-zero byte is `true`)
+  * `CV_16BF` — `cv::bfloat`
+  * `CV_32U` — `uint32_t`
+  * `CV_64U` — `uint64_t`
+  * `CV_64S` — `int64_t`
+  * `CV_Bool` — `bool` (1 byte per value; any non-zero byte is `true`)
 
-  `cv::Mat` of type `CV_Bool` can be used as a mask wherever a `uchar` or `schar` mask
-  was previously accepted. Basic arithmetic operations on `hfloat` and `bfloat` are
+  `cv::Mat` of type `CV_Bool` can be used as a mask wherever a `uchar (uint8_t)` or `schar (int8_t)` mask
+  was previously accepted. Basic arithmetic operations on `cv::hfloat` and `cv::bfloat` are
   always available, even on hardware without native support. The new types are supported
   across `cv::Mat`, `cv::UMat`, `cv::GpuMat`, `InputArray`/`OutputArray`, core module
   operations, DNN, imgproc, `FileStorage`, and language bindings.
