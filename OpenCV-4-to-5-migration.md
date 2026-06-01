@@ -25,7 +25,7 @@ each affected area with before/after examples.
 6. [Imgproc: behavior changes](#6-imgproc-behavior-changes)
    - [Nearest-neighbor resize](#nearest-neighbor-resize)
    - [Accelerated warping](#accelerated-warping)
-7. [Video I/O module](#7-video-i/o-module)
+7. [Video I/O module](#7-video-io-module)
 8. [Python bindings](#8-python-bindings)
 
 ---
