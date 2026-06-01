@@ -440,6 +440,62 @@ warp output pixel-by-pixel against stored references, update those baselines.
 
 ---
 
+### Text rendering
+
+OpenCV 5.0 introduces a new text rendering engine based on STB TrueType, with a new
+`cv::FontFace` class and overloaded variants of `putText()` and `getTextSize()`. The
+new API supports UTF-8 strings, custom `.ttf`/`.otf` fonts, and several built-in fonts
+(`"sans"`, `"italic"`, `"uni"`).
+
+**New API:**
+
+```cpp
+// C++ — new FontFace-based API
+cv::FontFace font;             // default built-in "sans" font
+cv::FontFace uni_font("uni");  // built-in font with better Unicode coverage (including CJK)
+cv::FontFace custom_font("myfont.ttf"); // or load a custom font
+
+// putText with FontFace: (img, text, org, color, font, size, weight, flags)
+cv::putText(img, "Hello, Unicode! 你好", cv::Point(10, 50),
+            cv::Scalar(255, 255, 255), uni_font, 32);
+
+// Right-aligned text
+cv::putText(img, "right-aligned", cv::Point(640, 50),
+            cv::Scalar(255, 255, 255), custom_font, 32, 0,
+            cv::PUT_TEXT_ALIGN_RIGHT);
+```
+
+```python
+# Python — new FontFace-based API
+sans_font = cv2.FontFace("sans")  # built-in sans font
+
+cv2.putText(img, "¿Cuándo se lanzará OpenCV 5? Mañana", (10, 50),
+            (255, 255, 255), font, 32)
+```
+
+**Legacy API** (`FONT_HERSHEY_*`) **is still available** and requires no code changes.
+However, under the hood it now uses the new TrueType engine with the embedded
+[Rubik](https://fonts.google.com/specimen/Rubik) font as the default. As a result:
+
+- Text **size** will differ slightly from OpenCV 4.x.
+- Text **appearance** will differ noticeably — Rubik is a modern, well-designed font
+  that looks considerably better than the old Hershey vector fonts, but it is a
+  different look.
+
+If you specifically want the Hershey font appearance, you can download Hershey fonts in
+`.ttf` format and load them explicitly via `FontFace`. Note that even then the output
+will not be pixel-identical to OpenCV 4.x, since the rendering engine itself has
+changed.
+
+```cpp
+// Legacy API — still compiles and runs, but visual output differs from 4.x
+cv::putText(img, "Hello", cv::Point(10, 50),
+            cv::FONT_HERSHEY_SIMPLEX, 1.0, cv::Scalar(255, 255, 255), 2);
+```
+
+---
+
+
 ## 7. Video I/O module
 
 ### VideoCapture::get() return value for unsupported properties ([#21337](https://github.com/opencv/opencv/pull/21337))
