@@ -469,7 +469,7 @@ cv::putText(img, "right-aligned", cv::Point(640, 50),
 # Python — new FontFace-based API
 sans_font = cv2.FontFace("sans")  # built-in sans font
 
-cv2.putText(img, "¿Cuándo se lanzará OpenCV 5? Mañana", (10, 50),
+cv2.putText(img, "— ¿Cuándo se lanzará OpenCV 5? \n— Mañana", (10, 50),
             (255, 255, 255), font, 32)
 ```
 
