@@ -224,15 +224,22 @@ legacy C API. The former `calib3d` module has been split into `geometry`, `calib
   ```
   cd <opencv>/samples/dnn && python3 download_models.py
   ```
-* Experimental samples for vision-language models (VLMs) and latent diffusion models
-  (LDM) have been added.
+* Experimental samples for
+  [vision-language models (VLMs)](https://github.com/opencv/opencv/blob/5.x/samples/dnn/vlm_inference.py)
+  and [latent diffusion models (LDM)](https://github.com/opencv/opencv/blob/5.x/samples/dnn/ldm_inpainting.py)
+  have been added.
 
 ---
 
 ## Updated documentation
 
-OpenCV's documentation has been modernized for improved readability and accessibility.
-Work is still ongoing in 5.0. **[TBD: link to new documentation site, screenshot]**
+OpenCV's documentation has been modernized for improved readability and accessibility:
+a responsive theme with a persistent section-navigation sidebar, an "on this page" table
+of contents, instant search (`Ctrl+K`), light/dark mode and cleanly rendered math.
+
+![New OpenCV 5.x documentation site](images/opencv_new_documentation.png)
+
+Browse it at [docs.opencv.org/5.x](https://docs.opencv.org/5.x/index.html).
 
 ---
 
