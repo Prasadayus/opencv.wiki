@@ -68,8 +68,7 @@ remains a useful reference for the C→C++ transition.
 
 ### calib3d → geometry / calib / stereo / ptcloud
 
-The large `calib3d` module has been split into four focused modules. The table below
-shows where each piece of functionality now lives.
+The large `calib3d` module has been split into three focused modules. Besides, some previously experimental functionality from `opencv_contrib/rgb` module has been moved to newly formed `ptcloud` module that is planned to get much more 3d vision functionality in the further releases. The table below shows where each piece of functionality now lives.
 
 | Functionality | OpenCV 4.x | OpenCV 5.x |
 |---|---|---|
