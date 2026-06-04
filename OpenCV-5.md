@@ -296,7 +296,7 @@ of contents, instant search (`Ctrl+K`), light/dark mode and cleanly rendered mat
 
 ![New OpenCV 5.x documentation site](images/opencv_new_documentation.png)
 
-Browse it at [docs.opencv.org/5.x](https://docs.opencv.org/5.x/index.html).
+Browse it at [docs.opencv.org](https://docs.opencv.org).
 
 ---
 
