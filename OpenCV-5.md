@@ -159,8 +159,16 @@ The DNN module has seen the largest set of changes since OpenCV 4.x.
   classic engine; migration to the new engine is planned.
 
 * **Vision-language model support.** The new engine includes the tokenizers and all
-  necessary components — attention layers, decoding blocks, post-processing, KV-cache —
-  to run VLMs end-to-end.
+  necessary components: attention layers, decoding blocks, post-processing, KV-cache,
+  to run VLMs end-to-end. See the
+  [VLM inference sample](https://github.com/opencv/opencv/blob/5.x/samples/dnn/vlm_inference.py)
+  for a complete runnable example.
+
+  Given this input image:
+
+  ![VLM demo input](https://github.com/opencv/opencv/blob/5.x/samples/data/messi5.jpg?raw=true)
+
+  the model produces: *"the best football players in the world"*.
 
 * **Performance.** The new engine delivers competitive CPU inference performance.
   **[TBD: link to performance table]**
