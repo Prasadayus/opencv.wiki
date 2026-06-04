@@ -45,7 +45,7 @@ A large-scale cleanup was carried out to shed technical debt accumulated over th
 * **Objdetect module cleanup.** Haar-based and HOG-based detectors have been moved to
   `opencv_contrib` (`xobjdetect`). Modern deep learning-based detectors are both faster
   and more accurate.
-* **Calib3d module split into three modules:**
+* **Calib3d module split into four modules:**
   * `geometry` — classic 2D, 3D, nD geometry algorithms
   * `calib` — camera calibration
   * `stereo` — depth map estimation via stereo correspondence
