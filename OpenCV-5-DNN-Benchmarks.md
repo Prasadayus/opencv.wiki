@@ -13,7 +13,6 @@ compared against ONNX Runtime. For the summary and context, see the
     project's [GitHub releases](https://github.com/microsoft/onnxruntime/releases) page.
 * `error` marks a model that failed to run in that configuration; `—` marks a
   measurement that is not yet available.
-* Apple M5 benchmarks are in progress and will be added here once complete.
 
 ---
 
@@ -230,6 +229,75 @@ compared against ONNX Runtime. For the summary and context, see the
 | VitTrack | 2.71 | 1.58 | 1.45 |
 | BERT | 16.84 | 16.67 | 17.77 |
 | FacePaint | 1079.25 | 1237.22 | 1231.11 |
+
+---
+
+## Apple M5
+
+| Model | OpenCV | ONNX Runtime (1.23.2) | ONNX Runtime (1.25.1) |
+|---|---|---|---|
+| BiRefNet | 13746.997 | 11567.562 | 15144.133 |
+| BlazeFace | 1.406 | 0.79 | 1.39 |
+| depth_anything | 220.546 | 433.581 | 228.585 |
+| Dinov2 | 37.745 | 57.697 | 38.512 |
+| Dinov3 | 25.51 | 27.35 | 25.33 |
+| NAFNet | 2581.816 | 3260.985 | 2649.351 |
+| NanoTrack | 1.54 | 1.28 | 1.61 |
+| owlv2 | 2181.32 | 5031.83 | 2427.6 |
+| ppocr | 139.3 | 137.9 | 139.5 |
+| RAFT | 4336 | 2045.5 | 4415.1 |
+| RealEsrGAN | 1138.484 | 2230.697 | 1210.61 |
+| RetinaFACE | 45.8 | 98.99 | 45.86 |
+| RTMPose | 12.572 | 17.863 | 12.479 |
+| SAM2 ENCODER | 3900.4 | 5775.58 | 4072.64 |
+| SAM2 DECODER | 27.18 | 19.83 | 27.11 |
+| Segformer | 292.8 | 413.32 | 297.31 |
+| SigLip | 81.73 | 112.14 | 81.61 |
+| SwinIR | 351.618 | 544.367 | 398.654 |
+| trOCR (Encoder) | 204 | 340.3 | 209.4 |
+| trOCR (Decoder) | 58.9 | 85.7 | 60.1 |
+| U2 Net | 309.222 | 426.483 | 299.946 |
+| X-Feat | 24.095 | 27.317 | 24.149 |
+| yolo26m_seg | 252.1 | 397.5 | 252.1 |
+| yolo26n_seg | 31.7 | 43.5 | 31.7 |
+| yolo26n | 22.7 | 28 | 21.6 |
+| yunet | 5.18 | 6.76 | 5.17 |
+| RF-DETR | 213.3 | 300.8 | 205.4 |
+| RT-DETR | 302.8 | 354.2 | 301.9 |
+| Grounding DINO | 7697.07 | 2820.51 | 7740.43 |
+| Fast Neural Style | 31.426 | 66.934 | 32.235 |
+| AlexNet_ONNX | 5.85 | 9.84 | 5.96 |
+| GoogLeNet_ONNX | 11.4 | 14.25 | 11 |
+| SqueezeNet_ONNX | 3.47 | 3.24 | 3.83 |
+| DenseNet121_ONNX | 39.85 | 26.66 | 39.75 |
+| Inception_ONNX | 10.41 | 13.15 | 10.04 |
+| ResNet_18_v1 | 7.71 | 14.63 | 7.75 |
+| ResNet_50_v1 | 16.05 | 30.44 | 16.07 |
+| ResNet50_QDQ | 11.27 | 6.77 | 11.25 |
+| MobileNetv2 | 4.96 | 5.7 | 4.91 |
+| EfficientNet | 19.89 | 18.78 | 20.06 |
+| VIT_B_32 | 28.13 | 30.34 | 28.2 |
+| VIT_Base_Patch16_224 | 76.68 | 112.38 | 76.86 |
+| DeiT_Tiny_Patch16_224 | 16.94 | 10.75 | 17.16 |
+| MobileViT_XS | 13.57 | 14.12 | 14.07 |
+| MobileViTv2_100 | 16.59 | 18.84 | 16.58 |
+| BEiT_Base_Patch16_224 | 82.97 | 113.56 | 83.49 |
+| YOLOv3 | 27.26 | 48.47 | 27.31 |
+| YOLOv4 | 238.16 | 621.72 | 241.8 |
+| YOLOv4_tiny | 14.87 | 25.98 | 14.73 |
+| YOLOv5 | 22.48 | 24.98 | 22.4 |
+| YOLOv8 | 24.25 | 38.33 | 24.91 |
+| YOLOX | 54.38 | 103.61 | 54.33 |
+| MobileNet_SSD_v1_ONNX | 19.05 | 14.51 | 18.8 |
+| SFace | 3.88 | 6.5 | 3.95 |
+| MPPalm | 5.02 | 5.73 | 5 |
+| MPHand | 4.94 | 3.41 | 5.03 |
+| MPPose | 9.65 | 5.47 | 9.69 |
+| PPHumanSeg | 6.15 | 6.4 | 5.98 |
+| CRNN | 24.06 | 5.91 | 24.14 |
+| VitTrack | 2.36 | 1.43 | 2.33 |
+| BERT | 13.78 | 12.46 | 13.54 |
+| FacePaint | 604.23 | 755.25 | 613.01 |
 
 ---
 

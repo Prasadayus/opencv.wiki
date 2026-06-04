@@ -208,6 +208,16 @@ The DNN module has seen the largest set of changes since OpenCV 4.x.
   | VIT_Base_Patch16_224 | 126.94 | 144.84 | 143.61 |
   | SAM2 ENCODER | 7454.963 | 8675.534 | 8555.085 |
 
+  **Apple M5**
+
+  | Model | OpenCV | ONNX Runtime (1.23.2) | ONNX Runtime (1.25.1) |
+  |---|---|---|---|
+  | MobileNetv2 | 4.96 | 5.7 | 4.91 |
+  | ResNet_50_v1 | 16.05 | 30.44 | 16.07 |
+  | YOLOv8 | 24.25 | 38.33 | 24.91 |
+  | VIT_Base_Patch16_224 | 76.68 | 112.38 | 76.86 |
+  | SAM2 ENCODER | 3900.4 | 5775.58 | 4072.64 |
+
   **AMD**
 
   | Model | OpenCV | ONNX Runtime (1.23.2) | ONNX Runtime (1.25.1) |
