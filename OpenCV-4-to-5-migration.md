@@ -9,7 +9,7 @@ each affected area with before/after examples.
 1. [Build requirements](#1-build-requirements)
 2. [Legacy C API removed](#2-legacy-c-api-removed)
 3. [Module restructuring](#3-module-restructuring)
-   - [calib3d → geometry / calib / stereo](#calib3d--geometry--calib--stereo)
+   - [calib3d → geometry / calib / stereo](#calib3d--geometry--calib--stereo--ptcloud)
    - [features2d → features](#features2d--features)
    - [ML and G-API moved to contrib](#ml-and-g-api-moved-to-contrib)
    - [Objdetect: Haar and HOG moved to contrib](#objdetect-haar-and-hog-moved-to-contrib)
@@ -66,9 +66,9 @@ remains a useful reference for the C→C++ transition.
 
 ## 3. Module restructuring
 
-### calib3d → geometry / calib / stereo
+### calib3d → geometry / calib / stereo / ptcloud
 
-The large `calib3d` module has been split into three focused modules. The table below
+The large `calib3d` module has been split into four focused modules. The table below
 shows where each piece of functionality now lives.
 
 | Functionality | OpenCV 4.x | OpenCV 5.x |
@@ -77,6 +77,7 @@ shows where each piece of functionality now lives.
 | Stereo (`StereoBM`, `StereoSGBM`, `reprojectImageTo3D`, etc.) | `calib3d` | `stereo` |
 | Geometry (`findHomography`, `solvePnP`, `estimateAffine*`, `triangulatePoints`, etc.) | `calib3d` | `geometry` |
 | Computational geomtry (`convHull`, `Delaunay` etc.) | `imgproc` | `geometry` |
+| TSDF, Odometry, ptcloud I/O ... | partially in calib3d and opencv_contrib  | `ptcloud` |
 
 **C++ — the easy path:** the legacy header `opencv2/calib3d.hpp` is still provided
 and simply includes `opencv2/geometry.hpp`, `opencv2/calib.hpp` and
