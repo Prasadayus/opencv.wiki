@@ -77,7 +77,7 @@ shows where each piece of functionality now lives.
 | Stereo (`StereoBM`, `StereoSGBM`, `reprojectImageTo3D`, etc.) | `calib3d` | `stereo` |
 | Geometry (`findHomography`, `solvePnP`, `estimateAffine*`, `triangulatePoints`, etc.) | `calib3d` | `geometry` |
 | Computational geomtry (`convHull`, `Delaunay` etc.) | `imgproc` | `geometry` |
-| TSDF, Visual odometry, ptcloud I/O ... | partially in `calib3d` and `opencv_contrib`  | `ptcloud` |
+| TSDF, Visual odometry, ptcloud I/O ... | partially in `opencv_contrib/rgbd` | `ptcloud` |
 
 **C++ — the easy path:** the legacy header `opencv2/calib3d.hpp` is still provided
 and simply includes `opencv2/geometry.hpp`, `opencv2/calib.hpp` and
