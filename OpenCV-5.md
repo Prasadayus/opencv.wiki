@@ -46,9 +46,10 @@ A large-scale cleanup was carried out to shed technical debt accumulated over th
   `opencv_contrib` (`xobjdetect`). Modern deep learning-based detectors are both faster
   and more accurate.
 * **Calib3d module split into three modules:**
-  * `geometry` — 2D and 3D geometry algorithms
+  * `geometry` — classic 2D, 3D, nD geometry algorithms
   * `calib` — camera calibration
   * `stereo` — depth map estimation via stereo correspondence
+  * `ptcloud` — high-level 3D algorithms (visual odometry, TSDF (volume integration), etc.) 
 * **Samples cleanup.** About 50% of C++ samples and a small number of Python samples
   that were outdated or redundant have been removed. The remaining samples have been
   substantially revised.
