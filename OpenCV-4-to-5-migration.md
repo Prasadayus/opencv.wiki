@@ -9,7 +9,7 @@ each affected area with before/after examples.
 1. [Build requirements](#1-build-requirements)
 2. [Legacy C API removed](#2-legacy-c-api-removed)
 3. [Module restructuring](#3-module-restructuring)
-   - [calib3d → geometry / calib / stereo](#calib3d--geometry--calib--stereo--ptcloud)
+   - [calib3d → geometry / calib / stereo / ptcloud](#calib3d--geometry--calib--stereo--ptcloud)
    - [features2d → features](#features2d--features)
    - [ML and G-API moved to contrib](#ml-and-g-api-moved-to-contrib)
    - [Objdetect: Haar and HOG moved to contrib](#objdetect-haar-and-hog-moved-to-contrib)
