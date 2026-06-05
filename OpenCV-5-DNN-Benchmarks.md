@@ -45,7 +45,7 @@ compared against ONNX Runtime. For the summary and context, see the
 | X-Feat | 6.2 | 10.3 |
 | yolo26m_seg | 110.2 | 105 |
 | yolo26n_seg | 17 | 15.9 |
-| yolo26n | 83 | 103 |
+| yolo26n | 9.9 | 9.6 |
 | yunet | 4.04 | 2.34 |
 | RF-DETR | 93.3 | 97.4 |
 | RT-DETR | 118.6 | 99.9 |
