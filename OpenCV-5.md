@@ -173,60 +173,59 @@ The DNN module has seen the largest set of changes since OpenCV 4.x.
 
 * **Performance.** The new engine delivers competitive CPU inference performance,
   matching or beating ONNX Runtime on many models. The numbers below are inference time
-  in **milliseconds (lower is better)**; **ONNX Runtime (1.23.2)** is the official release
-  published on pip, while **ONNX Runtime (1.25.1)** is the official binaries published on
-  the project's GitHub releases page. A representative selection is shown here — see the
+  in **milliseconds (lower is better)**; **ONNX Runtime (1.25.1)** is the official binaries
+  published on the project's GitHub releases page. A representative selection is shown here — see the
   [complete benchmark tables](OpenCV-5-DNN-Benchmarks) for every model on each device.
 
   **Intel i9**
 
-  | Model | OpenCV | ONNX Runtime (1.23.2) | ONNX Runtime (1.25.1) |
-  |---|---|---|---|
-  | MobileNetv2 | 1.35 | 1.04 | 1.06 |
-  | ResNet_50_v1 | 7.28 | 6.71 | 6.78 |
-  | YOLOv8 | 12.42 | 13.9 | 12.98 |
-  | VIT_Base_Patch16_224 | 38.2 | 35.36 | 35.68 |
-  | SAM2 ENCODER | 2350.57 | 2257.88 | 2280.78 |
+| Model | OpenCV | ONNX Runtime (1.25.1) |
+|---|---|---|
+| MobileNetv2 | 1.35 | 1.06 |
+| ResNet_50_v1 | 7.28 | 6.78 |
+| YOLOv8 | 12.42 | 12.98 |
+| VIT_Base_Patch16_224 | 38.2 | 35.68 |
+| SAM2 ENCODER | 2350.57 | 2280.78 |
 
   **Intel i7**
 
-  | Model | OpenCV | ONNX Runtime (1.23.2) | ONNX Runtime (1.25.1) |
-  |---|---|---|---|
-  | MobileNetv2 | 3.51 | 2.06 | 2.11 |
-  | ResNet_50_v1 | 18.51 | 13.23 | 13.28 |
-  | YOLOv8 | 28.82 | 26.91 | 25.54 |
-  | VIT_Base_Patch16_224 | 76 | 69.99 | 69.1 |
-  | SAM2 ENCODER | 5669.38 | 7058.74 | 7261.39 |
+| Model | OpenCV | ONNX Runtime (1.25.1) |
+|---|---|---|
+| MobileNetv2 | 3.51 | 2.11 |
+| ResNet_50_v1 | 18.51 | 13.28 |
+| YOLOv8 | 28.82 | 25.54 |
+| VIT_Base_Patch16_224 | 76 | 69.1 |
+| SAM2 ENCODER | 5669.38 | 7261.39 |
 
   **Apple M1**
 
-  | Model | OpenCV | ONNX Runtime (1.23.2) | ONNX Runtime (1.25.1) |
-  |---|---|---|---|
-  | MobileNetv2 | 5.61 | 6.23 | 6.16 |
-  | ResNet_50_v1 | 27.58 | 37.65 | 37.19 |
-  | YOLOv8 | 41.13 | 54.19 | 54.71 |
-  | VIT_Base_Patch16_224 | 126.94 | 144.84 | 143.61 |
-  | SAM2 ENCODER | 7454.963 | 8675.534 | 8555.085 |
+| Model | OpenCV | ONNX Runtime (1.25.1) |
+|---|---|---|
+| MobileNetv2 | 5.61 | 6.16 |
+| ResNet_50_v1 | 27.58 | 37.19 |
+| YOLOv8 | 41.13 | 54.71 |
+| VIT_Base_Patch16_224 | 126.94 | 143.61 |
+| SAM2 ENCODER | 7454.963 | 8555.085 |
 
   **Apple M5**
 
-  | Model | OpenCV | ONNX Runtime (1.23.2) | ONNX Runtime (1.25.1) |
-  |---|---|---|---|
-  | MobileNetv2 | 4.96 | 5.7 | 4.91 |
-  | ResNet_50_v1 | 16.05 | 30.44 | 16.07 |
-  | YOLOv8 | 24.25 | 38.33 | 24.91 |
-  | VIT_Base_Patch16_224 | 76.68 | 112.38 | 76.86 |
-  | SAM2 ENCODER | 3900.4 | 5775.58 | 4072.64 |
+| Model | OpenCV | ONNX Runtime (1.25.1) |
+|---|---|---|
+| MobileNetv2 | 4.96 | 4.91 |
+| ResNet_50_v1 | 16.05 | 16.07 |
+| YOLOv8 | 24.25 | 24.91 |
+| VIT_Base_Patch16_224 | 76.68 | 76.86 |
+| SAM2 ENCODER | 3900.4 | 4072.64 |
 
   **AMD**
 
-  | Model | OpenCV | ONNX Runtime (1.23.2) | ONNX Runtime (1.25.1) |
-  |---|---|---|---|
-  | MobileNetv2 | 2.13 | 3.3 | 3.48 |
-  | ResNet_50_v1 | 8.1 | 11.58 | 6.73 |
-  | YOLOv8 | 14.65 | 47.53 | 21.95 |
-  | VIT_Base_Patch16_224 | 27.69 | 58.06 | 55.4 |
-  | SAM2 ENCODER | 1813.17 | 2230.83 | 2331.81 |
+| Model | OpenCV | ONNX Runtime (1.25.1) |
+|---|---|---|
+| MobileNetv2 | 2.13 | 3.48 |
+| ResNet_50_v1 | 8.1 | 6.73 |
+| YOLOv8 | 14.65 | 21.95 |
+| VIT_Base_Patch16_224 | 27.69 | 55.4 |
+| SAM2 ENCODER | 1813.17 | 2331.81 |
 
   **[View complete benchmark tables →](OpenCV-5-DNN-Benchmarks)**
 
