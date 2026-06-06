@@ -2,8 +2,14 @@ Previous Change Logs:
 * [OpenCV v2.2-v4.10](OpenCV-Change-Logs-v2.2%E2%80%90v4.10)
 * [OpenCV v1.0-v2.1](OpenCV-Change-Logs-v1.0%E2%80%90v2.1)
 
-version:5.0 (TBD)
+version:5.0
 -------------------
+
+*June, 2025*
+
+OpenCV 5.0 has been released: https://opencv.org/opencv-5/!
+
+*ChangeLog is TBD*
 
 Here is the [summary](https://github.com/opencv/opencv/wiki/OpenCV-5) and
 the [migration guide](https://github.com/opencv/opencv/wiki/OpenCV-4-to-5-migration)
