@@ -5,7 +5,7 @@ Previous Change Logs:
 version:5.0
 -------------------
 
-*June, 2025*
+*June, 2026*
 
 OpenCV 5.0 has been released: https://opencv.org/opencv-5/!
 
