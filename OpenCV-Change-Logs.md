@@ -2,6 +2,54 @@ Previous Change Logs:
 * [OpenCV v2.2-v4.10](OpenCV-Change-Logs-v2.2%E2%80%90v4.10)
 * [OpenCV v1.0-v2.1](OpenCV-Change-Logs-v1.0%E2%80%90v2.1)
 
+version:4.14.0
+--------------
+
+*July, 2026*
+
+- Core module:
+    - Fix copyTo on empty fixed-type matrices #28371
+    - Improve precision of RotatedRect::points #28381
+    - Fix UB in cv::error when breakOnError set to true #28446
+- Imgproc module:
+    - Fixed race condition in GaussianBlur #28372
+    - BilateralFilter optimization for AVX512 #28401
+    - MedianBlur improvement with AVX512 #28394
+    - Fixed integer overflow in medianBlur #28386
+    - hal/riscv-rvv: Fix test failures on hardware that implements tail-agnostic as all 1s #28375
+    - Fix Laplacian kernel precision for double inputs #28489
+    - Fix IPP warpAffine #28562
+- Imgcodecs module:
+    - imgcodecs: fix integer overflow in BMP and SunRaster decoders #28379
+    - imgcodecs(webp): improve IMWRITE_WEBP_LOSSLESS_MODE to support exact lossless compression #28519
+- Flann module:
+    - Help compiler vectorize loops in meanSplit #28545
+- Features2d module:
+    - features2d: add missing KAZE DIFF_CHARBONNIER support #28324
+- Objdetect module:
+    - Fix ~0.5px systematic offset in CharucoDetector subpixel refinement #28380
+    - Optimize duplicated computation in QR code error correction #28460
+- DNN module:
+    - TopK layer K boundary check allows K == input_dim #28467
+    - Parallelized Resize layer implementation #28510
+    - Parallelize Slice layer implementation (4.x) #28511
+    - Fixed Squeeze to remove all size-1 dims when axes is empty #28425
+- Calib3d:
+    - Fixed potential crash in FMEstimatorCallback::runKernel if solveCubic cannot find solution #28361
+    - docs(calib3d): clarify coordinate systems in projectPoints, undistort Points, and fisheye::undistortPoints #28333
+- VideoIO module:
+    - Replaced unnecessary get<double>() usage with integer types #28499, #28505
+- Python bindings:
+    - Fixed tests with modern numpy #28349
+    - fix: mark distCoeffs, cameraMatrix as optional in calibrateCamera function #28470
+- Build:
+    - Fixed build for Power achitecture with SIMD #28345, #28552.
+    - Fixed IPP management in HAL #28332
+    - Enabled FP16 conversions in Windows on ARM configuration #27897
+    - 3rdparty(itt): support LOONGARCH64 #28439
+    - add NEON support for cvFloor in fast_math.hpp on Windows ARM #28243
+    - Remove bitcode support from Apple framework build scripts #28346
+
 version:5.0
 -------------------
 
