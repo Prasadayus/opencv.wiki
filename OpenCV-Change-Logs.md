@@ -13,45 +13,94 @@ version:4.14.0
     - Fixed UB in cv::error when breakOnError set to true #28446
     - Fixed cv::mul overflow for U16 type #28579
     - Revert "Disable IPP with AVX512 in cv::compare because of performance regression" #28587
-    - Fixed UBSan function pointer type mismatch in countNonZero #
+    - Fixed UBSan function pointer type mismatch in countNonZero #28581
+    - Fixed heap-buffer-overflow in YAML parseKey for empty keys #28620
+    - Optimized flip Horizontal #28614
+    - Added AVX VNNI support #28684
+    - Fixed meanStdDev on Windows for ARM #28739
+    - Added NEON implementation for rotate function #28609
+    - Fixed inplace transpose race by enforcing LLSS ordering via local barrier in OpenCL #28686
+    - Fixed incorrect results for in-place flip on strict OpenCL implementations #28813
+    - Added platform-specific SIMD for cv::reduce REDUCE_SUM #28782
+    - Implemented safe handling of compressed file level extension (.gz[0-9]) #28923
+    - Extended AutoBuffer to mimic std::vector #28909
+    - Fixed signed overflow UB in Point/Point3i::dot() #28959
+    - Added SIMD intrinsics support for norm_mask function #28610
+    - Add ARMPL support for DFT Function #28664
+    - Implemented OpenCL kernel for UMat::diag to avoid aliasing races #28897
 - Imgproc module:
+    - Added findTRUContours - lock-free parallel contour extraction #28773
     - Fixed race condition in GaussianBlur #28372
     - BilateralFilter optimization for AVX512 #28401
     - MedianBlur improvement with AVX512 #28394
     - Fixed integer overflow in medianBlur #28386
     - hal/riscv-rvv: Fix test failures on hardware that implements tail-agnostic as all 1s #28375
-    - Fix Laplacian kernel precision for double inputs #28489
-    - Fix IPP warpAffine #28562
-    - imgproc: fix minEnclosingCircle O(n^3) worst case by adding Welzl shuffle #28548
+    - Fixed Laplacian kernel precision for double inputs #28489
+    - Fixed IPP warpAffine #28562
+    - Fixed minEnclosingCircle O(n^3) worst case by adding Welzl shuffle #28548
+    - Added SIMD support for distance transform function #28636
+    - Fixed fitEllipseDirect/AMS determinant threshold for near-circular data #28628
+    - Disabled ipp path for 32FC1 in ipp_hal_warpPerspective
+    - Optimized tiled parallel box filter with TLS buffers and custom border fill #28830
+    - Added Laplacian hal for riscv-rvv: #28887
 - Imgcodecs module:
+    - Allow TIFF compression schemes for 32F #28785
     - imgcodecs: fix integer overflow in BMP and SunRaster decoders #28379
     - imgcodecs(webp): improve IMWRITE_WEBP_LOSSLESS_MODE to support exact lossless compression #28519
+    - Fix invalid PAM decoding #28753, [oss-fuzz 497290557](https://issues.oss-fuzz.com/issues/497290557)
+    - Added support for cICP metadata in imreadWithMetadata() #28615
 - Flann module:
-    - Help compiler vectorize loops in meanSplit #28545
+    - Helped compiler vectorize loops in meanSplit #28545
+    - Fixed Index::radiusSearch output size mismatch #28990
 - Features2d module:
-    - features2d: add missing KAZE DIFF_CHARBONNIER support #28324
+    - Added missing KAZE DIFF_CHARBONNIER support #28324
+    - Added OpenCL acceleration for BFMatcher cross-check #28735
+    - OpenCL BFMatcher optimization for crosscheck case #28828
+    - Added OpenCL support for AKAZE features #28879
+    - Optimized FAST for RISC-V RVV #28938
 - Objdetect module:
     - Fix ~0.5px systematic offset in CharucoDetector subpixel refinement #28380
     - Optimize duplicated computation in QR code error correction #28460
     - Identify ArUco markers based on threshold to reduce false positives #28289
-- DNN module:
+    - Rewrite getBitsFromByteList to avoid harmless buffer overflow #28814
+    - Clear stale outputs in CharucoDetector::detectDiamonds #28818
+- DNN module: 
     - TopK layer K boundary check allows K == input_dim #28467
     - Parallelized Resize layer implementation #28510
     - Parallelize Slice layer implementation (4.x) #28511
     - Fixed Squeeze to remove all size-1 dims when axes is empty #28425
     - Fixed OpenVINO 2026 build failure due to ov::Tensor::data() const change #28592
+    - DNN/ONNX: Preserve axis attribute in GatherCastSubgraph fusion #28643
+    - Fixed Resize initNgraph for two-input case #28724
+    - Fixed BatchNorm bias blob index in validation #28701
+    - Fixed Flatten axis=rank bug #28816
+    - Enable 1D int8 AvgPool with OpenVINO with 2025.3 #28961
+    - Vectorize SigmoidFunctor using universal intrinsics #28999
 - Calib3d:
+    - Optimize calibrateCamera with Schur‑complement LM and parallel Jacobian accumulation #28461
     - Fixed potential crash in FMEstimatorCallback::runKernel if solveCubic cannot find solution #28361
     - docs(calib3d): clarify coordinate systems in projectPoints, undistort Points, and fisheye::undistortPoints #28333
+- Video module:
+    - Optimized ScharrDeriv #28632
+    - Added Multiscale ECC #28802
 - VideoIO module:
+    - Added alpha channel support to VideoWriter and VideoCapture #28751, #28788
     - Replaced unnecessary get<double>() usage with integer types #28499, #28505
+    - Fix timestamp drift and color negotiation on Apple with GStreamer #28535
+    - Fixed AvFoundation fractional fps seek #28833
+    - Added CAP_PROP_IMAGE_SEQ_START open-only property for setting the first frame index when a VideoCap is opening with pattern #28844
+    - Fixed crash in videoInput::start() when pVih is NULL in DSHOW backend #28914
 - Highgui module:
     - highgui(cocoa): fix moveWindow Y conversion when Dock is visible #28576
+    -  Preserved UTF-8 window names in fallback paths with QT backend #28880
+- G-API:
+    - gapi/fluid: add Universal Intrinsics SIMD for InRange kernel #29008
 - Python bindings:
     - Fixed tests with modern numpy #28349
     - Fixed: mark distCoeffs, cameraMatrix as optional in calibrateCamera function #28470
     - Fixed inRange type signature to accept Scalar values #28536
     - Fixed HoughCircles Python return type to allow None in python #28621
+    - Fixed segfault on 0-channel numpy array input #28747
 - Build:
     - Fixed build for Power achitecture with SIMD #28345, #28552.
     - Fixed IPP management in HAL #28332
@@ -59,6 +108,24 @@ version:4.14.0
     - 3rdparty(itt): support LOONGARCH64 #28439
     - add NEON support for cvFloor in fast_math.hpp on Windows ARM #28243
     - Remove bitcode support from Apple framework build scripts #28346
+    - Clean up stale typing stubs during incremental builds #28665
+    - Fixed IPPIW binaries search #28589, #28608
+    - Fixed bundled protobuf headers being overridden by system-installed protobuf #28745
+    - cmake: find and link libcblas separately for LAPACK/Generic #28780
+    - js: fix Emscripten version detection and macro usage #28902
+    - Modernized Doxygen comments to support for v1.15.0 #28903
+    - Fixed Clp library detection for vcpkg on Windows #28423
+    - Updated ICV package to version 2026.0
+    - Added Ubuntu 26.04 support #28946
+    - Fixed OpenCV World module build with QT 5 #28958
+    - cmake: fix PNG status display when BUILD_PNG=ON #28995
+    - Used Xcode DocC tool for buiding Apple platform docs + add quick-start tutorial #28704
+- Platforms:
+    - Fixed resource leaks in Android Utils.java #28698
+    - Fixed out-of-bounds read in WASM SIMD type conversion #28397
+    - Fixed CMake crash when CUDA arch autodetection comes up empty #28954
+- Applications:
+    - Ignore exif orientation and add option for the calibration #28644
 
 version:5.0
 -------------------
