@@ -40,6 +40,12 @@ version:4.14.0
     - Moved IPP math functions from core module to HAL #29306
     - parallelize sort_ using parallel_for_ #29192
     - Fixed potential stack overflow in FileStorage #29348
+    - Vectorizeed meanStdDev #29339
+    - FileStorage reads integers above INT_MAX into float/double without truncation #29368
+    - Optimized minMaxIdx/minMaxLoc #29340
+    - Added fast-path transposeND for identity and 2D transpose orders #29172
+    - Migrateed MomentsInTile_SIMD<ushort> to universal:scalable intrinsics #28881
+    - Fixed Unicode temp path handling on Windows #28935
 - Imgproc module:
     - Added findTRUContours - lock-free parallel contour extraction #28773, #29167
     - Fixed race condition in GaussianBlur #28372
@@ -69,6 +75,8 @@ version:4.14.0
     - Improved color convert and AVX512 dispatch added #28992
     - Optimized LUT and equalizeHist with SIMD #29250
     - Restored IPP integration for Sobel and Schaar #29328
+    - Extracted IPP resize to HAL #29374
+    - Extracted IPP cvtColor integration as HAL function #29397
 - Imgcodecs module:
     - Allow TIFF compression schemes for 32F #28785
     - imgcodecs: fix integer overflow in BMP and SunRaster decoders #28379
@@ -82,6 +90,7 @@ version:4.14.0
 - Flann module:
     - Helped compiler vectorize loops in meanSplit #28545
     - Fixed Index::radiusSearch output size mismatch #28990
+    - Used per-thread storage for heap pool to remove lock contention #29346
 - Features2d module:
     - Added missing KAZE DIFF_CHARBONNIER support #28324
     - Added OpenCL acceleration for BFMatcher cross-check #28735
@@ -97,8 +106,10 @@ version:4.14.0
     - Rewrite getBitsFromByteList to avoid harmless buffer overflow #28814
     - Clear stale outputs in CharucoDetector::detectDiamonds #28818
     - Fixed ArUco maxCorrectionBits in predefined dictionaries #29034
+    - Use validBitIdThreshold for Aruco refineDetectedMarkers #29252
     - Fixed speed regression in Aruco identify #29267
     - Optimized ArUco to get border errors in one pass for both normal and inverted markers #29329
+    - Bound alphanumeric values in qr decodeAlpha before map lookup #29378
 - DNN module: 
     - TopK layer K boundary check allows K == input_dim #28467
     - Parallelized Resize layer implementation #28510
@@ -112,6 +123,9 @@ version:4.14.0
     - Enable 1D int8 AvgPool with OpenVINO with 2025.3 #28961
     - Vectorize SigmoidFunctor using universal intrinsics #28999
     - Fixed RandomNormalLike #29081
+    - Added SIMD imp for transcendental activation layers (15 functors) #2937
+    - Bound tile axis and repeats length in onnx parseTile #29345
+    - Added RVV LMUL=1 kernel for convBlock_F32 (ConvolutionLayer, rv64gcv) #29405
 - Calib3d:
     - Optimize calibrateCamera with Schur‑complement LM and parallel Jacobian accumulation #28461
     - Fixed potential crash in FMEstimatorCallback::runKernel if solveCubic cannot find solution #28361
@@ -129,9 +143,13 @@ version:4.14.0
     - Added CAP_PROP_IMAGE_SEQ_START open-only property for setting the first frame index when a VideoCap is opening with pattern #28844
     - Fixed crash in videoInput::start() when pVih is NULL in DSHOW backend #28914
     - Fixed heap-buffer-overflow in own MJPEG implementation #29113
+    - Fixed SIGSEGV crash when releasing VideoWriter on iOS #29359
 - Highgui module:
     - highgui(cocoa): fix moveWindow Y conversion when Dock is visible #28576
     -  Preserved UTF-8 window names in fallback paths with QT backend #28880
+- ML module:
+    - SIMD optimization for KNN brute-force findNearest distance #29380
+    - SIMD optimization for SVM kernel reductions #29404
 - G-API:
     - Added Universal Intrinsics SIMD for InRange kernel #29008
     - Optimized Fluid Select kernel using Universal Intrinsics #29115
@@ -146,7 +164,7 @@ version:4.14.0
     - Fixed python wrapper around ECCParameters to include itersPerLevel #29148
 - Build:
     - Fixed build for Power achitecture with SIMD #28345, #28552.
-    - Fixed IPP management in HAL #28332
+    - Fixed IPP management in HAL #28332, #29395
     - Enabled FP16 conversions in Windows on ARM configuration #27897
     - 3rdparty(itt): support LOONGARCH64 #28439
     - add NEON support for cvFloor in fast_math.hpp on Windows ARM #28243
@@ -162,9 +180,10 @@ version:4.14.0
     - Updated KleidiCV to verison 26.03 #28744
     - Added Ubuntu 26.04 support #28946
     - Fixed OpenCV World module build with QT 5 #28958
-    - cmake: fix PNG status display when BUILD_PNG=ON #28995
     - Used Xcode DocC tool for buiding Apple platform docs + add quick-start tutorial #28704
     - Added support for reproducible builds by making host system version optional #27961
+    - Relaxed CUDA version check to major.minor in OpenCVConfig #28474
+    - Fixed macOS dynamic framework RPATH for relocatable install #29396
 - Platforms:
     - Fixed resource leaks in Android Utils.java #28698
     - Fixed out-of-bounds read in WASM SIMD type conversion #28397
