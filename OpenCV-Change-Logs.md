@@ -23,13 +23,25 @@ version:4.14.0
     - Fixed incorrect results for in-place flip on strict OpenCL implementations #28813
     - Added platform-specific SIMD for cv::reduce REDUCE_SUM #28782
     - Implemented safe handling of compressed file level extension (.gz[0-9]) #28923
-    - Extended AutoBuffer to mimic std::vector #28909
+    - Extended AutoBuffer to mimic std::vector #28909 and use it more #28907
     - Fixed signed overflow UB in Point/Point3i::dot() #28959
     - Added SIMD intrinsics support for norm_mask function #28610
     - Add ARMPL support for DFT Function #28664
     - Implemented OpenCL kernel for UMat::diag to avoid aliasing races #28897
+    - Optimized norm with RVV HAL #29057
+    - Deprecateed MatCommaInitializer_ #29060
+    - Fixed v_matmul/v_matmuladd scalable semantics and expand lane-group test coverage #29080
+    - Siwtched to better Durand-Kerner initialization in solvePoly #29109
+    - Fixed numerical instability and out-of-bounds store in VBLAS SIMD #29141
+    - Added convertScale data type conversions to RVV HAL #29174
+    - Fixed inverted continuity check in cvReshapeMatND() #29132
+    - Fixed memory leak in OpenCL extensions gathering #28981
+    - Added check to reject nd-matrix dim count above CV_MAX_DIM in FileStorage read #29301
+    - Moved IPP math functions from core module to HAL #29306
+    - parallelize sort_ using parallel_for_ #29192
+    - Fixed potential stack overflow in FileStorage #29348
 - Imgproc module:
-    - Added findTRUContours - lock-free parallel contour extraction #28773
+    - Added findTRUContours - lock-free parallel contour extraction #28773, #29167
     - Fixed race condition in GaussianBlur #28372
     - BilateralFilter optimization for AVX512 #28401
     - MedianBlur improvement with AVX512 #28394
@@ -43,12 +55,30 @@ version:4.14.0
     - Disabled ipp path for 32FC1 in ipp_hal_warpPerspective
     - Optimized tiled parallel box filter with TLS buffers and custom border fill #28830
     - Added Laplacian hal for riscv-rvv: #28887
+    - Added RVV HAL for spatialGradient #29062
+    - Re-enabled RVV integral for safe cases #29163
+    - Fixed ROI handling in 2D-tiled parallel execution in FilterEngine #29159
+    - Fixed Apple conversions build without AVFoundation #29138
+    - Fixed floodFill simple path #29187
+    - Speed up first BGR2Lab and BGR2Luv call by building the color LUT faster #29253
+    - Fixed missing tipLength validation in arrowedLine #29191
+    - Optimized EMD (Earth Mover's Distance) solver performance #29194
+    - Improved Parallelism and Memory Access Efficiency for Hough Transform Accumulator #29059
+    - Fixed remap nearest rounding #29145
+    - Fixed matchTemplate TM_SQDIFF precision loss for CV_8U images #29096
+    - Improved color convert and AVX512 dispatch added #28992
+    - Optimized LUT and equalizeHist with SIMD #29250
+    - Restored IPP integration for Sobel and Schaar #29328
 - Imgcodecs module:
     - Allow TIFF compression schemes for 32F #28785
     - imgcodecs: fix integer overflow in BMP and SunRaster decoders #28379
     - imgcodecs(webp): improve IMWRITE_WEBP_LOSSLESS_MODE to support exact lossless compression #28519
     - Fix invalid PAM decoding #28753, [oss-fuzz 497290557](https://issues.oss-fuzz.com/issues/497290557)
     - Added support for cICP metadata in imreadWithMetadata() #28615
+    - Fixed JPEG chroma configuration & Standardize component settings #28667
+    - Fixed UBSan load-invalid-value in SunRasterDecoder::readHeader #29151
+    - Improved EXIF profile handling #29295, #29322
+    - Fixed out-of-bounds write when reading 2-channel PAM #29296
 - Flann module:
     - Helped compiler vectorize loops in meanSplit #28545
     - Fixed Index::radiusSearch output size mismatch #28990
@@ -57,13 +87,18 @@ version:4.14.0
     - Added OpenCL acceleration for BFMatcher cross-check #28735
     - OpenCL BFMatcher optimization for crosscheck case #28828
     - Added OpenCL support for AKAZE features #28879
-    - Optimized FAST for RISC-V RVV #28938
+    - Optimized FAST for RISC-V RVV #28938, #29197
+    - Improved detectors parameter validation #29201
+    - Fixed UB left-shift of negative value in BRISK subpixel2D #29240
 - Objdetect module:
     - Fix ~0.5px systematic offset in CharucoDetector subpixel refinement #28380
     - Optimize duplicated computation in QR code error correction #28460
     - Identify ArUco markers based on threshold to reduce false positives #28289
     - Rewrite getBitsFromByteList to avoid harmless buffer overflow #28814
     - Clear stale outputs in CharucoDetector::detectDiamonds #28818
+    - Fixed ArUco maxCorrectionBits in predefined dictionaries #29034
+    - Fixed speed regression in Aruco identify #29267
+    - Optimized ArUco to get border errors in one pass for both normal and inverted markers #29329
 - DNN module: 
     - TopK layer K boundary check allows K == input_dim #28467
     - Parallelized Resize layer implementation #28510
@@ -76,13 +111,16 @@ version:4.14.0
     - Fixed Flatten axis=rank bug #28816
     - Enable 1D int8 AvgPool with OpenVINO with 2025.3 #28961
     - Vectorize SigmoidFunctor using universal intrinsics #28999
+    - Fixed RandomNormalLike #29081
 - Calib3d:
     - Optimize calibrateCamera with Schur‑complement LM and parallel Jacobian accumulation #28461
     - Fixed potential crash in FMEstimatorCallback::runKernel if solveCubic cannot find solution #28361
     - docs(calib3d): clarify coordinate systems in projectPoints, undistort Points, and fisheye::undistortPoints #28333
+    - Use Delaunay triangulation in computeRNG for findCirclesGrid #29117
 - Video module:
     - Optimized ScharrDeriv #28632
     - Added Multiscale ECC #28802
+    - Added more optimizations for accumulate #29094
 - VideoIO module:
     - Added alpha channel support to VideoWriter and VideoCapture #28751, #28788
     - Replaced unnecessary get<double>() usage with integer types #28499, #28505
@@ -90,17 +128,22 @@ version:4.14.0
     - Fixed AvFoundation fractional fps seek #28833
     - Added CAP_PROP_IMAGE_SEQ_START open-only property for setting the first frame index when a VideoCap is opening with pattern #28844
     - Fixed crash in videoInput::start() when pVih is NULL in DSHOW backend #28914
+    - Fixed heap-buffer-overflow in own MJPEG implementation #29113
 - Highgui module:
     - highgui(cocoa): fix moveWindow Y conversion when Dock is visible #28576
     -  Preserved UTF-8 window names in fallback paths with QT backend #28880
 - G-API:
-    - gapi/fluid: add Universal Intrinsics SIMD for InRange kernel #29008
+    - Added Universal Intrinsics SIMD for InRange kernel #29008
+    - Optimized Fluid Select kernel using Universal Intrinsics #29115
+    - Added u8 N-D mats onnx layout workaround #29134
 - Python bindings:
-    - Fixed tests with modern numpy #28349
+    - Fixed tests with modern numpy #28349, #29122
     - Fixed: mark distCoeffs, cameraMatrix as optional in calibrateCamera function #28470
     - Fixed inRange type signature to accept Scalar values #28536
     - Fixed HoughCircles Python return type to allow None in python #28621
     - Fixed segfault on 0-channel numpy array input #28747
+    - Add context manager compatibility for VideoCapture and VideoWriter #28967
+    - Fixed python wrapper around ECCParameters to include itersPerLevel #29148
 - Build:
     - Fixed build for Power achitecture with SIMD #28345, #28552.
     - Fixed IPP management in HAL #28332
@@ -116,10 +159,12 @@ version:4.14.0
     - Modernized Doxygen comments to support for v1.15.0 #28903
     - Fixed Clp library detection for vcpkg on Windows #28423
     - Updated ICV package to version 2026.0
+    - Updated KleidiCV to verison 26.03 #28744
     - Added Ubuntu 26.04 support #28946
     - Fixed OpenCV World module build with QT 5 #28958
     - cmake: fix PNG status display when BUILD_PNG=ON #28995
     - Used Xcode DocC tool for buiding Apple platform docs + add quick-start tutorial #28704
+    - Added support for reproducible builds by making host system version optional #27961
 - Platforms:
     - Fixed resource leaks in Android Utils.java #28698
     - Fixed out-of-bounds read in WASM SIMD type conversion #28397
