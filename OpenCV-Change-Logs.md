@@ -46,8 +46,15 @@ version:4.14.0
     - Added fast-path transposeND for identity and 2D transpose orders #29172
     - Migrateed MomentsInTile_SIMD<ushort> to universal:scalable intrinsics #28881
     - Fixed Unicode temp path handling on Windows #28935
+    - Vectorized cv::reduce #27510
+    - Enabled ipp calls for sort and sortIdx #29477
+    - Fixed use-after-scope when Mat::mul() is given a scalar #29447
+    - Optimized countNonZero #29390
+    - Enabled AVX-512 dispatch for sum #29400
+    - SIMD optimizations for norm, distance and Hamming APIs #29335
+    - Optimized gemm implementation with Universal SIMD #29242
 - Imgproc module:
-    - Added findTRUContours - lock-free parallel contour extraction #28773, #29167
+    - Added findTRUContours - lock-free parallel contour extraction #28773, #29167, #29461
     - Fixed race condition in GaussianBlur #28372
     - BilateralFilter optimization for AVX512 #28401
     - MedianBlur improvement with AVX512 #28394
@@ -77,6 +84,17 @@ version:4.14.0
     - Restored IPP integration for Sobel and Schaar #29328
     - Extracted IPP resize to HAL #29374
     - Extracted IPP cvtColor integration as HAL function #29397
+    - Optimized remap interpolation #29507
+    - Optimized PyrDown #28650
+    - Extracted IPP to HAL for calcHist function #29511
+    - Distransform function IPP migration to HAL in 4.x #29463
+    - Extracted IPP to HAL for threshold function in 4.x #29491
+    - Extracted IPP integaration as HAL for Canny #29434
+    - Filter2D IPP migration to HAL for 4.x #29427
+    - Extracted IPP integration as HAL function for box_filter #29420
+    - Moved IPP-based Sobel and Scharr to HAL #29417
+    - Disabled IPP implementation for warpPerspective F32C4 as it triggers exception on Windows #29490
+    - Made RVV HAL resize bit-exact for 8U INTER_LINEAR #29473
 - Imgcodecs module:
     - Allow TIFF compression schemes for 32F #28785
     - imgcodecs: fix integer overflow in BMP and SunRaster decoders #28379
@@ -91,6 +109,7 @@ version:4.14.0
     - Helped compiler vectorize loops in meanSplit #28545
     - Fixed Index::radiusSearch output size mismatch #28990
     - Used per-thread storage for heap pool to remove lock contention #29346
+    - Bound kd-tree node indices when loading a saved flann index #29503
 - Features2d module:
     - Added missing KAZE DIFF_CHARBONNIER support #28324
     - Added OpenCL acceleration for BFMatcher cross-check #28735
@@ -110,12 +129,14 @@ version:4.14.0
     - Fixed speed regression in Aruco identify #29267
     - Optimized ArUco to get border errors in one pass for both normal and inverted markers #29329
     - Bound alphanumeric values in qr decodeAlpha before map lookup #29378
+    - Bound marker string length in aruco readDictionary #29539
 - DNN module: 
     - TopK layer K boundary check allows K == input_dim #28467
     - Parallelized Resize layer implementation #28510
     - Parallelize Slice layer implementation (4.x) #28511
     - Fixed Squeeze to remove all size-1 dims when axes is empty #28425
     - Fixed OpenVINO 2026 build failure due to ov::Tensor::data() const change #28592
+    - Bound einsum subscript index before reading input shape #29418
     - DNN/ONNX: Preserve axis attribute in GatherCastSubgraph fusion #28643
     - Fixed Resize initNgraph for two-input case #28724
     - Fixed BatchNorm bias blob index in validation #28701
@@ -126,6 +147,7 @@ version:4.14.0
     - Added SIMD imp for transcendental activation layers (15 functors) #2937
     - Bound tile axis and repeats length in onnx parseTile #29345
     - Added RVV LMUL=1 kernel for convBlock_F32 (ConvolutionLayer, rv64gcv) #29405
+    - Added DynamicQuantizeLinear ONNX layer support #29018
 - Calib3d:
     - Optimize calibrateCamera with Schur‑complement LM and parallel Jacobian accumulation #28461
     - Fixed potential crash in FMEstimatorCallback::runKernel if solveCubic cannot find solution #28361
@@ -144,6 +166,7 @@ version:4.14.0
     - Fixed crash in videoInput::start() when pVih is NULL in DSHOW backend #28914
     - Fixed heap-buffer-overflow in own MJPEG implementation #29113
     - Fixed SIGSEGV crash when releasing VideoWriter on iOS #29359
+    - Fixed audio sample-rate validation and dropped last frame #27438
 - Highgui module:
     - highgui(cocoa): fix moveWindow Y conversion when Dock is visible #28576
     -  Preserved UTF-8 window names in fallback paths with QT backend #28880
@@ -164,7 +187,7 @@ version:4.14.0
     - Fixed python wrapper around ECCParameters to include itersPerLevel #29148
 - Build:
     - Fixed build for Power achitecture with SIMD #28345, #28552.
-    - Fixed IPP management in HAL #28332, #29395
+    - Fixed IPP management in HAL #28332, #29395, #29462
     - Enabled FP16 conversions in Windows on ARM configuration #27897
     - 3rdparty(itt): support LOONGARCH64 #28439
     - add NEON support for cvFloor in fast_math.hpp on Windows ARM #28243
@@ -176,7 +199,7 @@ version:4.14.0
     - js: fix Emscripten version detection and macro usage #28902
     - Modernized Doxygen comments to support for v1.15.0 #28903
     - Fixed Clp library detection for vcpkg on Windows #28423
-    - Updated ICV package to version 2026.0
+    - Updateed IPP ICV integration to IPP 2026.0.0 (20260630) #29437
     - Updated KleidiCV to verison 26.03 #28744
     - Added Ubuntu 26.04 support #28946
     - Fixed OpenCV World module build with QT 5 #28958
@@ -184,6 +207,7 @@ version:4.14.0
     - Added support for reproducible builds by making host system version optional #27961
     - Relaxed CUDA version check to major.minor in OpenCVConfig #28474
     - Fixed macOS dynamic framework RPATH for relocatable install #29396
+    - Enabled non-exact IPP optimizations if build-time algorithm hint allows it #29431
 - Platforms:
     - Fixed resource leaks in Android Utils.java #28698
     - Fixed out-of-bounds read in WASM SIMD type conversion #28397
