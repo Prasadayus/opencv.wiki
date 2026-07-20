@@ -8,212 +8,225 @@ version:4.14.0
 *July, 2026*
 
 - Core module:
-    - Fixed copyTo on empty fixed-type matrices #28371
-    - Improved precision of RotatedRect::points #28381
-    - Fixed UB in cv::error when breakOnError set to true #28446
-    - Fixed cv::mul overflow for U16 type #28579
-    - Revert "Disable IPP with AVX512 in cv::compare because of performance regression" #28587
-    - Fixed UBSan function pointer type mismatch in countNonZero #28581
-    - Fixed heap-buffer-overflow in YAML parseKey for empty keys #28620
-    - Optimized flip Horizontal #28614
-    - Added AVX VNNI support #28684
-    - Fixed meanStdDev on Windows for ARM #28739
-    - Added NEON implementation for rotate function #28609
-    - Fixed inplace transpose race by enforcing LLSS ordering via local barrier in OpenCL #28686
-    - Fixed incorrect results for in-place flip on strict OpenCL implementations #28813
-    - Added platform-specific SIMD for cv::reduce REDUCE_SUM #28782
-    - Implemented safe handling of compressed file level extension (.gz[0-9]) #28923
-    - Extended AutoBuffer to mimic std::vector #28909 and use it more #28907
-    - Fixed signed overflow UB in Point/Point3i::dot() #28959
-    - Added SIMD intrinsics support for norm_mask function #28610
-    - Add ARMPL support for DFT Function #28664
-    - Implemented OpenCL kernel for UMat::diag to avoid aliasing races #28897
-    - Optimized norm with RVV HAL #29057
-    - Deprecateed MatCommaInitializer_ #29060
-    - Fixed v_matmul/v_matmuladd scalable semantics and expand lane-group test coverage #29080
-    - Siwtched to better Durand-Kerner initialization in solvePoly #29109
-    - Fixed numerical instability and out-of-bounds store in VBLAS SIMD #29141
-    - Added convertScale data type conversions to RVV HAL #29174
-    - Fixed inverted continuity check in cvReshapeMatND() #29132
-    - Fixed memory leak in OpenCL extensions gathering #28981
-    - Added check to reject nd-matrix dim count above CV_MAX_DIM in FileStorage read #29301
-    - Moved IPP math functions from core module to HAL #29306
-    - parallelize sort_ using parallel_for_ #29192
-    - Fixed potential stack overflow in FileStorage #29348
-    - Vectorizeed meanStdDev #29339
-    - FileStorage reads integers above INT_MAX into float/double without truncation #29368
-    - Optimized minMaxIdx/minMaxLoc #29340
-    - Added fast-path transposeND for identity and 2D transpose orders #29172
-    - Migrateed MomentsInTile_SIMD<ushort> to universal:scalable intrinsics #28881
-    - Fixed Unicode temp path handling on Windows #28935
-    - Vectorized cv::reduce #27510
-    - Enabled ipp calls for sort and sortIdx #29477
-    - Fixed use-after-scope when Mat::mul() is given a scalar #29447
-    - Optimized countNonZero #29390
-    - Enabled AVX-512 dispatch for sum #29400
-    - SIMD optimizations for norm, distance and Hamming APIs #29335
-    - Optimized gemm implementation with Universal SIMD #29242
+    - Fixed copyTo on empty fixed-type matrices [#28371](https://github.com/opencv/opencv/issues/28371)
+    - Improved precision of RotatedRect::points [#28381](https://github.com/opencv/opencv/issues/28381)
+    - Fixed UB in cv::error when breakOnError set to true [#28446](https://github.com/opencv/opencv/issues/28446)
+    - Fixed cv::mul overflow for U16 type [#28579](https://github.com/opencv/opencv/issues/28579)
+    - Revert "Disable IPP with AVX512 in cv::compare because of performance regression" [#28587](https://github.com/opencv/opencv/issues/28587)
+    - Fixed UBSan function pointer type mismatch in countNonZero [#28581](https://github.com/opencv/opencv/issues/28581)
+    - Fixed heap-buffer-overflow in YAML parseKey for empty keys [#28620](https://github.com/opencv/opencv/issues/28620)
+    - Optimized flip Horizontal [#28614](https://github.com/opencv/opencv/issues/28614)
+    - Added AVX VNNI support [#28684](https://github.com/opencv/opencv/issues/28684)
+    - Fixed meanStdDev on Windows for ARM [#28739](https://github.com/opencv/opencv/issues/28739)
+    - Added NEON implementation for rotate function [#28609](https://github.com/opencv/opencv/issues/28609)
+    - Fixed inplace transpose race by enforcing LLSS ordering via local barrier in OpenCL [#28686](https://github.com/opencv/opencv/issues/28686)
+    - Fixed incorrect results for in-place flip on strict OpenCL implementations [#28813](https://github.com/opencv/opencv/issues/28813)
+    - Added platform-specific SIMD for cv::reduce REDUCE_SUM [#28782](https://github.com/opencv/opencv/issues/28782)
+    - Implemented safe handling of compressed file level extension (.gz[0-9]) [#28923](https://github.com/opencv/opencv/issues/28923)
+    - Extended AutoBuffer to mimic std::vector [#28909](https://github.com/opencv/opencv/issues/28909) and use it more [#28907](https://github.com/opencv/opencv/issues/28907)
+    - Fixed signed overflow UB in Point/Point3i::dot() [#28959](https://github.com/opencv/opencv/issues/28959)
+    - Added SIMD intrinsics support for norm_mask function [#28610](https://github.com/opencv/opencv/issues/28610)
+    - Add ARMPL support for DFT Function [#28664](https://github.com/opencv/opencv/issues/28664)
+    - Implemented OpenCL kernel for UMat::diag to avoid aliasing races [#28897](https://github.com/opencv/opencv/issues/28897)
+    - Optimized norm with RVV HAL [#29057](https://github.com/opencv/opencv/issues/29057)
+    - Deprecateed MatCommaInitializer_ [#29060](https://github.com/opencv/opencv/issues/29060)
+    - Fixed v_matmul/v_matmuladd scalable semantics and expand lane-group test coverage [#29080](https://github.com/opencv/opencv/issues/29080)
+    - Siwtched to better Durand-Kerner initialization in solvePoly [#29109](https://github.com/opencv/opencv/issues/29109)
+    - Fixed numerical instability and out-of-bounds store in VBLAS SIMD [#29141](https://github.com/opencv/opencv/issues/29141)
+    - Added convertScale data type conversions to RVV HAL [#29174](https://github.com/opencv/opencv/issues/29174)
+    - Fixed inverted continuity check in cvReshapeMatND() [#29132](https://github.com/opencv/opencv/issues/29132)
+    - Fixed memory leak in OpenCL extensions gathering [#28981](https://github.com/opencv/opencv/issues/28981)
+    - Added check to reject nd-matrix dim count above CV_MAX_DIM in FileStorage read [#29301](https://github.com/opencv/opencv/issues/29301)
+    - Moved IPP math functions from core module to HAL [#29306](https://github.com/opencv/opencv/issues/29306)
+    - parallelize sort_ using parallel_for_ [#29192](https://github.com/opencv/opencv/issues/29192)
+    - Fixed potential stack overflow in FileStorage [#29348](https://github.com/opencv/opencv/issues/29348)
+    - Vectorizeed meanStdDev [#29339](https://github.com/opencv/opencv/issues/29339)
+    - FileStorage reads integers above INT_MAX into float/double without truncation [#29368](https://github.com/opencv/opencv/issues/29368)
+    - Optimized minMaxIdx/minMaxLoc [#29340](https://github.com/opencv/opencv/issues/29340)
+    - Added fast-path transposeND for identity and 2D transpose orders [#29172](https://github.com/opencv/opencv/issues/29172)
+    - Migrateed MomentsInTile_SIMD<ushort> to universal:scalable intrinsics [#28881](https://github.com/opencv/opencv/issues/28881)
+    - Fixed Unicode temp path handling on Windows [#28935](https://github.com/opencv/opencv/issues/28935)
+    - Vectorized cv::reduce [#27510](https://github.com/opencv/opencv/issues/27510)
+    - Enabled ipp calls for sort and sortIdx [#29477](https://github.com/opencv/opencv/issues/29477)
+    - Fixed use-after-scope when Mat::mul() is given a scalar [#29447](https://github.com/opencv/opencv/issues/29447)
+    - Optimized countNonZero [#29390](https://github.com/opencv/opencv/issues/29390)
+    - Enabled AVX-512 dispatch for sum [#29400](https://github.com/opencv/opencv/issues/29400)
+    - SIMD optimizations for norm, distance and Hamming APIs [#29335](https://github.com/opencv/opencv/issues/29335)
+    - Optimized gemm implementation with Universal SIMD [#29242](https://github.com/opencv/opencv/issues/29242)
+    
 - Imgproc module:
-    - Added findTRUContours - lock-free parallel contour extraction #28773, #29167, #29461
-    - Fixed race condition in GaussianBlur #28372
-    - BilateralFilter optimization for AVX512 #28401
-    - MedianBlur improvement with AVX512 #28394
-    - Fixed integer overflow in medianBlur #28386
-    - hal/riscv-rvv: Fix test failures on hardware that implements tail-agnostic as all 1s #28375
-    - Fixed Laplacian kernel precision for double inputs #28489
-    - Fixed IPP warpAffine #28562
-    - Fixed minEnclosingCircle O(n^3) worst case by adding Welzl shuffle #28548
-    - Added SIMD support for distance transform function #28636
-    - Fixed fitEllipseDirect/AMS determinant threshold for near-circular data #28628
+    - Added findTRUContours - lock-free parallel contour extraction [#28773](https://github.com/opencv/opencv/issues/28773), [#29167](https://github.com/opencv/opencv/issues/29167), [#29461](https://github.com/opencv/opencv/issues/29461)
+    - Fixed race condition in GaussianBlur [#28372](https://github.com/opencv/opencv/issues/28372)
+    - BilateralFilter optimization for AVX512 [#28401](https://github.com/opencv/opencv/issues/28401)
+    - MedianBlur improvement with AVX512 [#28394](https://github.com/opencv/opencv/issues/28394)
+    - Fixed integer overflow in medianBlur [#28386](https://github.com/opencv/opencv/issues/28386)
+    - Fixed Laplacian kernel precision for double inputs [#28489](https://github.com/opencv/opencv/issues/28489)
+    - Fixed minEnclosingCircle O(n^3) worst case by adding Welzl shuffle [#28548](https://github.com/opencv/opencv/issues/28548)
+    - Added SIMD support for distance transform function [#28636](https://github.com/opencv/opencv/issues/28636)
+    - Fixed fitEllipseDirect/AMS determinant threshold for near-circular data [#28628](https://github.com/opencv/opencv/issues/28628)
+    - Optimized tiled parallel box filter with TLS buffers and custom border fill [#28830](https://github.com/opencv/opencv/issues/28830)
+    - Fixed ROI handling in 2D-tiled parallel execution in FilterEngine [#29159](https://github.com/opencv/opencv/issues/29159)
+    - Fixed Apple conversions build without AVFoundation [#29138](https://github.com/opencv/opencv/issues/29138)
+    - Fixed floodFill simple path [#29187](https://github.com/opencv/opencv/issues/29187)
+    - Speed up first BGR2Lab and BGR2Luv call by building the color LUT faster [#29253](https://github.com/opencv/opencv/issues/29253)
+    - Fixed missing tipLength validation in arrowedLine [#29191](https://github.com/opencv/opencv/issues/29191)
+    - Optimized EMD (Earth Mover's Distance) solver performance [#29194](https://github.com/opencv/opencv/issues/29194)
+    - Improved Parallelism and Memory Access Efficiency for Hough Transform Accumulator [#29059](https://github.com/opencv/opencv/issues/29059)
+    - Fixed remap nearest rounding [#29145](https://github.com/opencv/opencv/issues/29145)
+    - Fixed matchTemplate TM_SQDIFF precision loss for CV_8U images [#29096](https://github.com/opencv/opencv/issues/29096)
+    - Improved color convert and AVX512 dispatch added [#28992](https://github.com/opencv/opencv/issues/28992)
+    - Optimized LUT and equalizeHist with SIMD [#29250](https://github.com/opencv/opencv/issues/29250)
+    - Optimized remap interpolation [#29507](https://github.com/opencv/opencv/issues/29507)
+    - Optimized PyrDown [#28650](https://github.com/opencv/opencv/issues/28650)
+    - Fixed IPP warpAffine [#28562](https://github.com/opencv/opencv/issues/28562)
     - Disabled ipp path for 32FC1 in ipp_hal_warpPerspective
-    - Optimized tiled parallel box filter with TLS buffers and custom border fill #28830
-    - Added Laplacian hal for riscv-rvv: #28887
-    - Added RVV HAL for spatialGradient #29062
-    - Re-enabled RVV integral for safe cases #29163
-    - Fixed ROI handling in 2D-tiled parallel execution in FilterEngine #29159
-    - Fixed Apple conversions build without AVFoundation #29138
-    - Fixed floodFill simple path #29187
-    - Speed up first BGR2Lab and BGR2Luv call by building the color LUT faster #29253
-    - Fixed missing tipLength validation in arrowedLine #29191
-    - Optimized EMD (Earth Mover's Distance) solver performance #29194
-    - Improved Parallelism and Memory Access Efficiency for Hough Transform Accumulator #29059
-    - Fixed remap nearest rounding #29145
-    - Fixed matchTemplate TM_SQDIFF precision loss for CV_8U images #29096
-    - Improved color convert and AVX512 dispatch added #28992
-    - Optimized LUT and equalizeHist with SIMD #29250
-    - Restored IPP integration for Sobel and Schaar #29328
-    - Extracted IPP resize to HAL #29374
-    - Extracted IPP cvtColor integration as HAL function #29397
-    - Optimized remap interpolation #29507
-    - Optimized PyrDown #28650
-    - Extracted IPP to HAL for calcHist function #29511
-    - Distransform function IPP migration to HAL in 4.x #29463
-    - Extracted IPP to HAL for threshold function in 4.x #29491
-    - Extracted IPP integaration as HAL for Canny #29434
-    - Filter2D IPP migration to HAL for 4.x #29427
-    - Extracted IPP integration as HAL function for box_filter #29420
-    - Moved IPP-based Sobel and Scharr to HAL #29417
-    - Disabled IPP implementation for warpPerspective F32C4 as it triggers exception on Windows #29490
-    - Made RVV HAL resize bit-exact for 8U INTER_LINEAR #29473
+    - Disabled IPP implementation for warpPerspective F32C4 as it triggers exception on Windows [#29490](https://github.com/opencv/opencv/issues/29490)
+    - Restored IPP integration for Sobel and Schaar [#29328](https://github.com/opencv/opencv/issues/29328)
+    - Extracted following IPP integrations as HAL: resize [#29374](https://github.com/opencv/opencv/issues/29374), cvtColor [#29397](https://github.com/opencv/opencv/issues/29397), calcHist [#29511](https://github.com/opencv/opencv/issues/29511), distanceTransform [#29463](https://github.com/opencv/opencv/issues/29463), threshold [#29491](https://github.com/opencv/opencv/issues/29491), Canny [#29434](https://github.com/opencv/opencv/issues/29434)
+    
+    - Filter2D IPP migration to HAL for 4.x [#29427](https://github.com/opencv/opencv/issues/29427)
+    - Extracted IPP integration as HAL function for box_filter [#29420](https://github.com/opencv/opencv/issues/29420)
+    - Moved IPP-based Sobel and Scharr to HAL [#29417](https://github.com/opencv/opencv/issues/29417)
+    
+    - Made RVV HAL resize bit-exact for 8U INTER_LINEAR [#29473](https://github.com/opencv/opencv/issues/29473)
+    - Added Laplacian hal for riscv-rvv: [#28887](https://github.com/opencv/opencv/issues/28887)
+    - Added RVV HAL for spatialGradient [#29062](https://github.com/opencv/opencv/issues/29062)
+    - Re-enabled RVV integral for safe cases [#29163](https://github.com/opencv/opencv/issues/29163)
+    - hal/riscv-rvv: Fix test failures on hardware that implements tail-agnostic as all 1s [#28375](https://github.com/opencv/opencv/issues/28375)
+    
 - Imgcodecs module:
-    - Allow TIFF compression schemes for 32F #28785
-    - imgcodecs: fix integer overflow in BMP and SunRaster decoders #28379
-    - imgcodecs(webp): improve IMWRITE_WEBP_LOSSLESS_MODE to support exact lossless compression #28519
-    - Fix invalid PAM decoding #28753, [oss-fuzz 497290557](https://issues.oss-fuzz.com/issues/497290557)
-    - Added support for cICP metadata in imreadWithMetadata() #28615
-    - Fixed JPEG chroma configuration & Standardize component settings #28667
-    - Fixed UBSan load-invalid-value in SunRasterDecoder::readHeader #29151
-    - Improved EXIF profile handling #29295, #29322
-    - Fixed out-of-bounds write when reading 2-channel PAM #29296
+    - Allow TIFF compression schemes for 32F [#28785](https://github.com/opencv/opencv/issues/28785)
+    - imgcodecs: fix integer overflow in BMP and SunRaster decoders [#28379](https://github.com/opencv/opencv/issues/28379)
+    - imgcodecs(webp): improve IMWRITE_WEBP_LOSSLESS_MODE to support exact lossless compression [#28519](https://github.com/opencv/opencv/issues/28519)
+    - Fix invalid PAM decoding [#28753](https://github.com/opencv/opencv/issues/28753), [oss-fuzz 497290557](https://issues.oss-fuzz.com/issues/497290557)
+    - Added support for cICP metadata in imreadWithMetadata() [#28615](https://github.com/opencv/opencv/issues/28615)
+    - Fixed JPEG chroma configuration & Standardize component settings [#28667](https://github.com/opencv/opencv/issues/28667)
+    - Fixed UBSan load-invalid-value in SunRasterDecoder::readHeader [#29151](https://github.com/opencv/opencv/issues/29151)
+    - Improved EXIF profile handling [#29295](https://github.com/opencv/opencv/issues/29295), [#29322](https://github.com/opencv/opencv/issues/29322)
+    - Fixed out-of-bounds write when reading 2-channel PAM [#29296](https://github.com/opencv/opencv/issues/29296)
+    
 - Flann module:
-    - Helped compiler vectorize loops in meanSplit #28545
-    - Fixed Index::radiusSearch output size mismatch #28990
-    - Used per-thread storage for heap pool to remove lock contention #29346
-    - Bound kd-tree node indices when loading a saved flann index #29503
+    - Helped compiler vectorize loops in meanSplit [#28545](https://github.com/opencv/opencv/issues/28545)
+    - Fixed Index::radiusSearch output size mismatch [#28990](https://github.com/opencv/opencv/issues/28990)
+    - Used per-thread storage for heap pool to remove lock contention [#29346](https://github.com/opencv/opencv/issues/29346)
+    - Bound kd-tree node indices when loading a saved flann index [#29503](https://github.com/opencv/opencv/issues/29503)
+    
 - Features2d module:
-    - Added missing KAZE DIFF_CHARBONNIER support #28324
-    - Added OpenCL acceleration for BFMatcher cross-check #28735
-    - OpenCL BFMatcher optimization for crosscheck case #28828
-    - Added OpenCL support for AKAZE features #28879
-    - Optimized FAST for RISC-V RVV #28938, #29197
-    - Improved detectors parameter validation #29201
-    - Fixed UB left-shift of negative value in BRISK subpixel2D #29240
+    - Added missing KAZE DIFF_CHARBONNIER support [#28324](https://github.com/opencv/opencv/issues/28324)
+    - Added OpenCL acceleration for BFMatcher cross-check [#28735](https://github.com/opencv/opencv/issues/28735)
+    - OpenCL BFMatcher optimization for crosscheck case [#28828](https://github.com/opencv/opencv/issues/28828)
+    - Added OpenCL support for AKAZE features [#28879](https://github.com/opencv/opencv/issues/28879)
+    - Optimized FAST for RISC-V RVV [#28938](https://github.com/opencv/opencv/issues/28938), [#29197](https://github.com/opencv/opencv/issues/29197)
+    - Improved detectors parameter validation [#29201](https://github.com/opencv/opencv/issues/29201)
+    - Fixed UB left-shift of negative value in BRISK subpixel2D [#29240](https://github.com/opencv/opencv/issues/29240)
+    
 - Objdetect module:
-    - Fix ~0.5px systematic offset in CharucoDetector subpixel refinement #28380
-    - Optimize duplicated computation in QR code error correction #28460
-    - Identify ArUco markers based on threshold to reduce false positives #28289
-    - Rewrite getBitsFromByteList to avoid harmless buffer overflow #28814
-    - Clear stale outputs in CharucoDetector::detectDiamonds #28818
-    - Fixed ArUco maxCorrectionBits in predefined dictionaries #29034
-    - Use validBitIdThreshold for Aruco refineDetectedMarkers #29252
-    - Fixed speed regression in Aruco identify #29267
-    - Optimized ArUco to get border errors in one pass for both normal and inverted markers #29329
-    - Bound alphanumeric values in qr decodeAlpha before map lookup #29378
-    - Bound marker string length in aruco readDictionary #29539
+    - Fix ~0.5px systematic offset in CharucoDetector subpixel refinement [#28380](https://github.com/opencv/opencv/issues/28380)
+    - Optimize duplicated computation in QR code error correction [#28460](https://github.com/opencv/opencv/issues/28460)
+    - Identify ArUco markers based on threshold to reduce false positives [#28289](https://github.com/opencv/opencv/issues/28289)
+    - Rewrite getBitsFromByteList to avoid harmless buffer overflow [#28814](https://github.com/opencv/opencv/issues/28814)
+    - Clear stale outputs in CharucoDetector::detectDiamonds [#28818](https://github.com/opencv/opencv/issues/28818)
+    - Fixed ArUco maxCorrectionBits in predefined dictionaries [#29034](https://github.com/opencv/opencv/issues/29034)
+    - Use validBitIdThreshold for Aruco refineDetectedMarkers [#29252](https://github.com/opencv/opencv/issues/29252)
+    - Fixed speed regression in Aruco identify [#29267](https://github.com/opencv/opencv/issues/29267)
+    - Optimized ArUco to get border errors in one pass for both normal and inverted markers [#29329](https://github.com/opencv/opencv/issues/29329)
+    - Bound alphanumeric values in qr decodeAlpha before map lookup [#29378](https://github.com/opencv/opencv/issues/29378)
+    - Bound marker string length in aruco readDictionary [#29539](https://github.com/opencv/opencv/issues/29539)
+    
 - DNN module: 
-    - TopK layer K boundary check allows K == input_dim #28467
-    - Parallelized Resize layer implementation #28510
-    - Parallelize Slice layer implementation (4.x) #28511
-    - Fixed Squeeze to remove all size-1 dims when axes is empty #28425
-    - Fixed OpenVINO 2026 build failure due to ov::Tensor::data() const change #28592
-    - Bound einsum subscript index before reading input shape #29418
-    - DNN/ONNX: Preserve axis attribute in GatherCastSubgraph fusion #28643
-    - Fixed Resize initNgraph for two-input case #28724
-    - Fixed BatchNorm bias blob index in validation #28701
-    - Fixed Flatten axis=rank bug #28816
-    - Enable 1D int8 AvgPool with OpenVINO with 2025.3 #28961
-    - Vectorize SigmoidFunctor using universal intrinsics #28999
-    - Fixed RandomNormalLike #29081
-    - Added SIMD imp for transcendental activation layers (15 functors) #2937
-    - Bound tile axis and repeats length in onnx parseTile #29345
-    - Added RVV LMUL=1 kernel for convBlock_F32 (ConvolutionLayer, rv64gcv) #29405
-    - Added DynamicQuantizeLinear ONNX layer support #29018
+    - TopK layer K boundary check allows K == input_dim [#28467](https://github.com/opencv/opencv/issues/28467)
+    - Parallelized Resize layer implementation [#28510](https://github.com/opencv/opencv/issues/28510)
+    - Parallelize Slice layer implementation (4.x) [#28511](https://github.com/opencv/opencv/issues/28511)
+    - Fixed Squeeze to remove all size-1 dims when axes is empty [#28425](https://github.com/opencv/opencv/issues/28425)
+    - Fixed OpenVINO 2026 build failure due to ov::Tensor::data() const change [#28592](https://github.com/opencv/opencv/issues/28592)
+    - Bound einsum subscript index before reading input shape [#29418](https://github.com/opencv/opencv/issues/29418)
+    - DNN/ONNX: Preserve axis attribute in GatherCastSubgraph fusion [#28643](https://github.com/opencv/opencv/issues/28643)
+    - Fixed Resize initNgraph for two-input case [#28724](https://github.com/opencv/opencv/issues/28724)
+    - Fixed BatchNorm bias blob index in validation [#28701](https://github.com/opencv/opencv/issues/28701)
+    - Fixed Flatten axis=rank bug [#28816](https://github.com/opencv/opencv/issues/28816)
+    - Enable 1D int8 AvgPool with OpenVINO with 2025.3 [#28961](https://github.com/opencv/opencv/issues/28961)
+    - Vectorize SigmoidFunctor using universal intrinsics [#28999](https://github.com/opencv/opencv/issues/28999)
+    - Fixed RandomNormalLike [#29081](https://github.com/opencv/opencv/issues/29081)
+    - Added SIMD imp for transcendental activation layers (15 functors) [#2937](https://github.com/opencv/opencv/issues/2937)
+    - Bound tile axis and repeats length in onnx parseTile [#29345](https://github.com/opencv/opencv/issues/29345)
+    - Added RVV LMUL=1 kernel for convBlock_F32 (ConvolutionLayer, rv64gcv) [#29405](https://github.com/opencv/opencv/issues/29405)
+    - Added DynamicQuantizeLinear ONNX layer support [#29018](https://github.com/opencv/opencv/issues/29018)
+    
 - Calib3d:
-    - Optimize calibrateCamera with Schur‑complement LM and parallel Jacobian accumulation #28461
-    - Fixed potential crash in FMEstimatorCallback::runKernel if solveCubic cannot find solution #28361
-    - docs(calib3d): clarify coordinate systems in projectPoints, undistort Points, and fisheye::undistortPoints #28333
-    - Use Delaunay triangulation in computeRNG for findCirclesGrid #29117
+    - Optimize calibrateCamera with Schur‑complement LM and parallel Jacobian accumulation [#28461](https://github.com/opencv/opencv/issues/28461)
+    - Fixed potential crash in FMEstimatorCallback::runKernel if solveCubic cannot find solution [#28361](https://github.com/opencv/opencv/issues/28361)
+    - docs(calib3d): clarify coordinate systems in projectPoints, undistort Points, and fisheye::undistortPoints [#28333](https://github.com/opencv/opencv/issues/28333)
+    - Use Delaunay triangulation in computeRNG for findCirclesGrid [#29117](https://github.com/opencv/opencv/issues/29117)
+    
 - Video module:
-    - Optimized ScharrDeriv #28632
-    - Added Multiscale ECC #28802
-    - Added more optimizations for accumulate #29094
+    - Optimized ScharrDeriv [#28632](https://github.com/opencv/opencv/issues/28632)
+    - Added Multiscale ECC [#28802](https://github.com/opencv/opencv/issues/28802)
+    - Added more optimizations for accumulate [#29094](https://github.com/opencv/opencv/issues/29094)
+    
 - VideoIO module:
-    - Added alpha channel support to VideoWriter and VideoCapture #28751, #28788
-    - Replaced unnecessary get<double>() usage with integer types #28499, #28505
-    - Fix timestamp drift and color negotiation on Apple with GStreamer #28535
-    - Fixed AvFoundation fractional fps seek #28833
-    - Added CAP_PROP_IMAGE_SEQ_START open-only property for setting the first frame index when a VideoCap is opening with pattern #28844
-    - Fixed crash in videoInput::start() when pVih is NULL in DSHOW backend #28914
-    - Fixed heap-buffer-overflow in own MJPEG implementation #29113
-    - Fixed SIGSEGV crash when releasing VideoWriter on iOS #29359
-    - Fixed audio sample-rate validation and dropped last frame #27438
+    - Added alpha channel support to VideoWriter and VideoCapture [#28751](https://github.com/opencv/opencv/issues/28751), [#28788](https://github.com/opencv/opencv/issues/28788)
+    - Replaced unnecessary get<double>() usage with integer types [#28499](https://github.com/opencv/opencv/issues/28499), [#28505](https://github.com/opencv/opencv/issues/28505)
+    - Fix timestamp drift and color negotiation on Apple with GStreamer [#28535](https://github.com/opencv/opencv/issues/28535)
+    - Fixed AvFoundation fractional fps seek [#28833](https://github.com/opencv/opencv/issues/28833)
+    - Added CAP_PROP_IMAGE_SEQ_START open-only property for setting the first frame index when a VideoCap is opening with pattern [#28844](https://github.com/opencv/opencv/issues/28844)
+    - Fixed crash in videoInput::start() when pVih is NULL in DSHOW backend [#28914](https://github.com/opencv/opencv/issues/28914)
+    - Fixed heap-buffer-overflow in own MJPEG implementation [#29113](https://github.com/opencv/opencv/issues/29113)
+    - Fixed SIGSEGV crash when releasing VideoWriter on iOS [#29359](https://github.com/opencv/opencv/issues/29359)
+    - Fixed audio sample-rate validation and dropped last frame [#27438](https://github.com/opencv/opencv/issues/27438)
+    
 - Highgui module:
-    - highgui(cocoa): fix moveWindow Y conversion when Dock is visible #28576
-    -  Preserved UTF-8 window names in fallback paths with QT backend #28880
+    - highgui(cocoa): fix moveWindow Y conversion when Dock is visible [#28576](https://github.com/opencv/opencv/issues/28576)
+    -  Preserved UTF-8 window names in fallback paths with QT backend [#28880](https://github.com/opencv/opencv/issues/28880)
+    
 - ML module:
-    - SIMD optimization for KNN brute-force findNearest distance #29380
-    - SIMD optimization for SVM kernel reductions #29404
+    - SIMD optimization for KNN brute-force findNearest distance [#29380](https://github.com/opencv/opencv/issues/29380)
+    - SIMD optimization for SVM kernel reductions [#29404](https://github.com/opencv/opencv/issues/29404)
+    
 - G-API:
-    - Added Universal Intrinsics SIMD for InRange kernel #29008
-    - Optimized Fluid Select kernel using Universal Intrinsics #29115
-    - Added u8 N-D mats onnx layout workaround #29134
+    - Added Universal Intrinsics SIMD for InRange kernel [#29008](https://github.com/opencv/opencv/issues/29008)
+    - Optimized Fluid Select kernel using Universal Intrinsics [#29115](https://github.com/opencv/opencv/issues/29115)
+    - Added u8 N-D mats onnx layout workaround [#29134](https://github.com/opencv/opencv/issues/29134)
+    
 - Python bindings:
-    - Fixed tests with modern numpy #28349, #29122
-    - Fixed: mark distCoeffs, cameraMatrix as optional in calibrateCamera function #28470
-    - Fixed inRange type signature to accept Scalar values #28536
-    - Fixed HoughCircles Python return type to allow None in python #28621
-    - Fixed segfault on 0-channel numpy array input #28747
-    - Add context manager compatibility for VideoCapture and VideoWriter #28967
-    - Fixed python wrapper around ECCParameters to include itersPerLevel #29148
+    - Fixed tests with modern numpy [#28349](https://github.com/opencv/opencv/issues/28349), [#29122](https://github.com/opencv/opencv/issues/29122)
+    - Fixed: mark distCoeffs, cameraMatrix as optional in calibrateCamera function [#28470](https://github.com/opencv/opencv/issues/28470)
+    - Fixed inRange type signature to accept Scalar values [#28536](https://github.com/opencv/opencv/issues/28536)
+    - Fixed HoughCircles Python return type to allow None in python [#28621](https://github.com/opencv/opencv/issues/28621)
+    - Fixed segfault on 0-channel numpy array input [#28747](https://github.com/opencv/opencv/issues/28747)
+    - Add context manager compatibility for VideoCapture and VideoWriter [#28967](https://github.com/opencv/opencv/issues/28967)
+    - Fixed python wrapper around ECCParameters to include itersPerLevel [#29148](https://github.com/opencv/opencv/issues/29148)
+    
 - Build:
-    - Fixed build for Power achitecture with SIMD #28345, #28552.
-    - Fixed IPP management in HAL #28332, #29395, #29462
-    - Enabled FP16 conversions in Windows on ARM configuration #27897
-    - 3rdparty(itt): support LOONGARCH64 #28439
-    - add NEON support for cvFloor in fast_math.hpp on Windows ARM #28243
-    - Remove bitcode support from Apple framework build scripts #28346
-    - Clean up stale typing stubs during incremental builds #28665
-    - Fixed IPPIW binaries search #28589, #28608
-    - Fixed bundled protobuf headers being overridden by system-installed protobuf #28745
-    - cmake: find and link libcblas separately for LAPACK/Generic #28780
-    - js: fix Emscripten version detection and macro usage #28902
-    - Modernized Doxygen comments to support for v1.15.0 #28903
-    - Fixed Clp library detection for vcpkg on Windows #28423
-    - Updateed IPP ICV integration to IPP 2026.0.0 (20260630) #29437
-    - Updated KleidiCV to verison 26.03 #28744
-    - Added Ubuntu 26.04 support #28946
-    - Fixed OpenCV World module build with QT 5 #28958
-    - Used Xcode DocC tool for buiding Apple platform docs + add quick-start tutorial #28704
-    - Added support for reproducible builds by making host system version optional #27961
-    - Relaxed CUDA version check to major.minor in OpenCVConfig #28474
-    - Fixed macOS dynamic framework RPATH for relocatable install #29396
-    - Enabled non-exact IPP optimizations if build-time algorithm hint allows it #29431
+    - Fixed build for Power achitecture with SIMD [#28345](https://github.com/opencv/opencv/issues/28345), [#28552](https://github.com/opencv/opencv/issues/28552).
+    - Fixed IPP management in HAL [#28332](https://github.com/opencv/opencv/issues/28332), [#29395](https://github.com/opencv/opencv/issues/29395), [#29462](https://github.com/opencv/opencv/issues/29462)
+    - Enabled FP16 conversions in Windows on ARM configuration [#27897](https://github.com/opencv/opencv/issues/27897)
+    - 3rdparty(itt): support LOONGARCH64 [#28439](https://github.com/opencv/opencv/issues/28439)
+    - add NEON support for cvFloor in fast_math.hpp on Windows ARM [#28243](https://github.com/opencv/opencv/issues/28243)
+    - Remove bitcode support from Apple framework build scripts [#28346](https://github.com/opencv/opencv/issues/28346)
+    - Clean up stale typing stubs during incremental builds [#28665](https://github.com/opencv/opencv/issues/28665)
+    - Fixed IPPIW binaries search [#28589](https://github.com/opencv/opencv/issues/28589), [#28608](https://github.com/opencv/opencv/issues/28608)
+    - Fixed bundled protobuf headers being overridden by system-installed protobuf [#28745](https://github.com/opencv/opencv/issues/28745)
+    - cmake: find and link libcblas separately for LAPACK/Generic [#28780](https://github.com/opencv/opencv/issues/28780)
+    - js: fix Emscripten version detection and macro usage [#28902](https://github.com/opencv/opencv/issues/28902)
+    - Modernized Doxygen comments to support for v1.15.0 [#28903](https://github.com/opencv/opencv/issues/28903)
+    - Fixed Clp library detection for vcpkg on Windows [#28423](https://github.com/opencv/opencv/issues/28423)
+    - Updateed IPP ICV integration to IPP 2026.0.0 (20260630) [#29437](https://github.com/opencv/opencv/issues/29437)
+    - Updated KleidiCV to verison 26.03 [#28744](https://github.com/opencv/opencv/issues/28744)
+    - Added Ubuntu 26.04 support [#28946](https://github.com/opencv/opencv/issues/28946)
+    - Fixed OpenCV World module build with QT 5 [#28958](https://github.com/opencv/opencv/issues/28958)
+    - Used Xcode DocC tool for buiding Apple platform docs + add quick-start tutorial [#28704](https://github.com/opencv/opencv/issues/28704)
+    - Added support for reproducible builds by making host system version optional [#27961](https://github.com/opencv/opencv/issues/27961)
+    - Relaxed CUDA version check to major.minor in OpenCVConfig [#28474](https://github.com/opencv/opencv/issues/28474)
+    - Fixed macOS dynamic framework RPATH for relocatable install [#29396](https://github.com/opencv/opencv/issues/29396)
+    - Enabled non-exact IPP optimizations if build-time algorithm hint allows it [#29431](https://github.com/opencv/opencv/issues/29431)
+    
 - Platforms:
-    - Fixed resource leaks in Android Utils.java #28698
-    - Fixed out-of-bounds read in WASM SIMD type conversion #28397
-    - Fixed CMake crash when CUDA arch autodetection comes up empty #28954
+    - Fixed resource leaks in Android Utils.java [#28698](https://github.com/opencv/opencv/issues/28698)
+    - Fixed out-of-bounds read in WASM SIMD type conversion [#28397](https://github.com/opencv/opencv/issues/28397)
+    - Fixed CMake crash when CUDA arch autodetection comes up empty [#28954](https://github.com/opencv/opencv/issues/28954)
+    
 - Applications:
-    - Ignore exif orientation and add option for the calibration #28644
+    - Ignore exif orientation and add option for the calibration [#28644](https://github.com/opencv/opencv/issues/28644)
 
 version:5.0
 -------------------
