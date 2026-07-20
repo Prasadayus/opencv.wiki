@@ -228,6 +228,156 @@ version:4.14.0
 - Applications:
     - Ignore exif orientation and add option for the calibration [#28644](https://github.com/opencv/opencv/issues/28644)
 
+### Contributors
+
+<details>
+<summary>contributors</summary>
+
+```
+git shortlog --no-merges -ns 4.13.0..4.14.0
+    35  Alexander Smorkalov
+    19  Vincent Rabaud
+    18  Madan mohan Manokar
+    16  Kumataro
+    10  uwezkhan
+     7  Teddy-Yangjiale
+     6  Adrian Kretz
+     5  Andrei Fedorov
+     4  Murat Raimbekov
+     4  Pratham Kumar
+     4  Samaresh Kumar Singh
+     4  Uwez Khan
+     4  pratham-mcw
+     3  Akansha Mallick
+     3  Akansha-977
+     3  Anand Mahesh
+     3  Anshu
+     3  Jonas Perolini
+     3  Maksim Shabunin
+     3  Matt Van Horn
+     3  Pierre Chatelier
+     3  Prasad Ayush Kumar
+     3  Rafael Muñoz Salinas
+     3  Souriya Trinh
+     3  Tonu Samuel
+     3  ekharkov
+     3  胡晨宇
+     2  4ekmah
+     2  Alex
+     2  Fedorov, Andrey
+     2  Hanbin Bae
+     2  Ismail
+     2  JoyBoy900908
+     2  Michael Klatis
+     2  Mulham Fetna
+     2  Pavel Guzenfeld
+     2  SamareshSingh
+     2  Tiansuanyu
+     2  WalkingDevFlag
+     2  Yixuan Tang
+     2  arshsmith
+     2  ffccites
+     2  gideok Kim
+     2  jiajia Qian
+     2  kjg0724
+     2  nmizonov
+     2  orbisai0security
+     2  raimbekovm
+     2  s-trinh
+     2  熊阔豪
+     1  ADITYA MISHRA
+     1  Abhishek
+     1  Abhishek Gola
+     1  Ahmad
+     1  Alex Wu
+     1  Andrew Owens
+     1  Andrew Yooeun Chun
+     1  Anemptyship
+     1  Anushka
+     1  Arnesh Banerjee
+     1  Arnie Chang
+     1  Arths17
+     1  Ayush Das
+     1  CSBVision
+     1  Chevi koren
+     1  Connor Tench
+     1  Denis Barucic
+     1  Ding zhehao
+     1  Dmitry Kurtaev
+     1  Ebrahim Namdari
+     1  Erellu
+     1  FAN YUCHEN
+     1  Fulnergy
+     1  Giles Payne
+     1  HAILOM ASEGEDE
+     1  Igraine
+     1  Ijtihed Kilani
+     1  Jake Floch
+     1  Jeevan Mohan Pawar
+     1  Jesus Armando Anaya
+     1  Jules
+     1  Karnav Shah
+     1  Kavyansh Tyagi
+     1  Kevin Lin
+     1  LHOOL1109
+     1  Licardo_du
+     1  LiuChenjiayi
+     1  Luis Adame Rodríguez
+     1  Lurie97
+     1  MAAZIZ Adel Ayoub
+     1  Mark Harfouche
+     1  Muhammad Awais
+     1  Nechama Krashinski
+     1  Pranav Kaushik
+     1  Prasadayus
+     1  Primary-H
+     1  Rishiii57
+     1  Rohan Mistry
+     1  Satge96
+     1  Sergey Fedorov
+     1  Shengyu Wu
+     1  Shengyu-Wu
+     1  Shrutikasri04
+     1  Siddharth Panditrao
+     1  Sikandar
+     1  Siyu Wang
+     1  Sofian Elmotiem
+     1  Srujan rai
+     1  Stephan T. Lavavej
+     1  Timur Izmajlov
+     1  Tõnu Samuel
+     1  Varun Jaiswal
+     1  Vigh Sebastian
+     1  WITHOUTNAMESES
+     1  Weixie Cui
+     1  Yang Chao
+     1  Yuantao Feng
+     1  ZC
+     1  ZIHAN DAI
+     1  ZNNAXLRQ
+     1  Ziyuan Li
+     1  anushkagupta200615-jpg
+     1  donotsleepy
+     1  example
+     1  hyndhavamahesh345
+     1  jinbo
+     1  kevinylin88
+     1  kirilllapi
+     1  manfred
+     1  ozhanghe
+     1  rajmahadev422
+     1  rmsalinas
+     1  sparklejin
+     1  steaphenai
+     1  usernotfound-101
+     1  velonica0
+     1  vrooomy
+     1  yuomy
+     1  yyyisyyy11
+     1  정상원
+```
+</details>
+
 version:5.0
 -------------------
 
