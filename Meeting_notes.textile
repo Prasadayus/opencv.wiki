@@ -10,6 +10,7 @@ h3. Leadership meeting
  * Alexander Smorkalov
  * Vadim Pisarevsky
  * Vincent Rabaud
+ * Abhishek Gola
  * Gursimar Singh
  * and others
 
