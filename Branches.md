@@ -22,32 +22,26 @@ Preserve API compatibility            | :heavy_check_mark: | :heavy_check_mark: 
 Preserve ABI compatibility            | :x:                | :x::grey_exclamation: |
 Change applicable only to this branch | :heavy_check_mark: | :heavy_check_mark:    |
 Bugfix / minor fix                    | :point_right:      | :heavy_check_mark:    |
-Optimization                          | :point_right:      | :heavy_check_mark:    |
-Small feature                         | :point_right:      | :heavy_check_mark:    |
+Optimization                          | :point_right:      | :x:    |
+Small feature                         | :point_right:      | :x:                   |
 Large feature                         | :heavy_check_mark: | :x:                   |
-Branch alias (do not use!)            | next               | master                |
 
 - :grey_exclamation: - avoid major breakages
 - :point_right: - rebase to previous branch if patch is applicable, it will be ported to other branches by the Core team in a week or two
 
 ### 5.x
 
-This is the development branch for upcoming [5.x](https://github.com/opencv/opencv/tree/5.x) releases.
+This is the major development branch for [5.x](https://github.com/opencv/opencv/tree/5.x) releases since 5.0.0. Please use it by default for your pull requests.
 
 * API compatibility must be preserved
-* If your pull request contains a bug fix which is also applicable to the _3.4_ or _4.x_ branch, you should choose that branch as "base"
-* If you've already created pull request based on the _5.x_ branch, but it is also applicable to _4.x_, you will be asked to rebase it to 4.x/3.4 branches, see the instruction in the following section.
 
 
 ### 4.x
 
-This is the branch for [4.x](https://github.com/opencv/opencv/tree/4.x) releases.
+This is the branch for [4.x](https://github.com/opencv/opencv/tree/4.x) releases. The branch is switched to maintenance mode. No new features are accepted here.
 
 * API compatibility must be preserved
 * Incompatible improvements or large features should be targeted to _5.x_ branch
-* Compatible improvements or small features should go to _4.x_ branch
-* If your pull request contains a bug fix which is also applicable to the _3.4_ branch, you should choose that branch as "base"
-* If you've already created pull request based on the _4.x_ branch, but it is also applicable to _3.4_, you will be asked to rebase it to 3.4, see the instruction in the following section.
 * We will merge changes from _4.x_ into _5.x_ regularly (weekly/bi-weekly)
   There is no regular process for backporting patches from _5.x_ branch
 
@@ -57,13 +51,6 @@ EOL branches:
 - "3.4": this is the branch for [3.4.x](https://github.com/opencv/opencv/tree/3.4) releases. This release series is EOL in 2023. CI is turned off, so no more patches are accepted to 3.4 branch.
 
 - "2.4": this is the branch for [2.4.x](https://github.com/opencv/opencv/tree/2.4) releases. This release series is EOL in 2020. CI is turned off, so no more patches are accepted to 2.4 branch.
-
-
-### master / next
-
-"master" branch is a shadow copy of 4.x development branch kept for compatibility purposes. After 5.0 release this branch will shadow _5.x_ branch.
-"next" branch is a shadow copy of 5.x development branch kept for compatibility purposes. It will be removed after 5.0 release.
-Merge to this branches is prohibited. Use 4.x / 5.x as target branches for your PRs.
 
 
 Rebasing a pull request between branches
