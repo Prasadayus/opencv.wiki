@@ -128,9 +128,9 @@ See also [#25007](https://github.com/opencv/opencv/issues/25007)
 The DNN module has seen the largest set of changes since OpenCV 4.x.
 
 * **New inference engine.** A new engine now coexists with the classic one. It provides
-  much better support for dynamic shapes, subgraphs and other modern ONNX features, covering
-  over 80% of the ONNX specification — a substantial improvement over OpenCV
-  4.x, which covers less than 23%.
+  much better support for dynamic shapes, subgraphs and other modern ONNX features, covering over
+  64% of the ONNX specification — a substantial improvement over OpenCV
+  4.x, which covers less than 13%.
 
 * **Engine selection.** `cv::dnn::readNet()`, `cv::dnn::readNetFromONNX()` etc. accept
   a new `int engine = ENGINE_AUTO` parameter.
