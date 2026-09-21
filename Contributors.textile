@@ -6,6 +6,13 @@ OpenCV is built by a worldwide community. The acknowledgments below highlight co
 
 To suggest a correction or addition, contact "admin@opencv.org":mailto:admin@opencv.org.
 
+h2. OpenCV Management
+
+| *Name* | *Role* |
+| Dr. Gary Bradski | President |
+| Dr. Satya Mallick | CEO |
+| Phil Nelson | Director of Content and Creative |
+
 h2. Original OpenCV committee (vision, functionality proposals etc.):
 
 |  *Title*  | *Name*  | *Affiliations recorded in the original acknowledgment* |
