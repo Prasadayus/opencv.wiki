@@ -33,15 +33,15 @@ h2. Corporate membership and other partnerships
 Corporate membership and partnerships help support OpenCV's development and maintenance. We thank the following members and partners, listed in the *Members and Partners* section of "OpenCV.org":https://opencv.org/ as of *September 21, 2026*.
 
 | *Tier* | *Members and partners* |
-| *Gold* | "ARM":https://www.arm.com/, "Futurewei":http://www.futurewei.com/, "Google Summer of Code (GSoC)":https://summerofcode.withgoogle.com/, "Qualcomm":https://www.qualcomm.com/ |
-| *Silver* | "Roboflow":https://roboflow.com/opencv, "Orbbec":https://www.orbbec.com/, "British Machine Vision Association (BMVA)":https://www.bmva.org/, "Devpost":https://devpost.com/ |
+| *Gold* | "ARM":https://www.arm.com/, "Futurewei":http://www.futurewei.com/, "Google Summer of Code":https://summerofcode.withgoogle.com/ (GSoC), "Qualcomm":https://www.qualcomm.com/ |
+| *Silver* | "Roboflow":https://roboflow.com/opencv, "Orbbec":https://www.orbbec.com/, "British Machine Vision Association":https://www.bmva.org/ (BMVA), "Devpost":https://devpost.com/ |
 | *Bronze* | "JetBrains":https://www.jetbrains.com/, "Edge AI and Vision Alliance":https://www.edge-ai-vision.com/, "OpenMV":https://openmv.io/, "Tangram Vision":https://www.tangramvision.com/, "Amped Software":https://ampedsoftware.com/, "Intuitivo":https://www.intuitivo.ai/, "Rerun":https://www.rerun.io/, "Intrinsic":https://www.intrinsic.ai/, "BairesDev":https://www.bairesdev.com/sponsoring-open-source-projects/, "Big Vision":https://www.bigvision.ai/ |
 
 Membership tiers recognize support through the membership program; organizations may also contribute engineering work or support OpenCV in other ways. See "OpenCV sponsorship":https://opencv.org/membership/ for details.
 
 h2. Google Summer of Code (GSoC)
 
-"Google Summer of Code (GSoC)":https://summerofcode.withgoogle.com/ has helped new contributors work with OpenCV mentors on open-source projects. We thank Google, the contributors, mentors, and program administrators. GSoC projects have contributed lasting capabilities to OpenCV, including the original DNN module and the JavaScript interface, as described in "OpenCV's anniversary history":https://opencv.org/anniversary/. See the "OpenCV GSoC pages":https://github.com/opencv/opencv/wiki/OpenCV_GSoC for annual project and participation information.
+"Google Summer of Code":https://summerofcode.withgoogle.com/ (GSoC) has helped new contributors work with OpenCV mentors on open-source projects. We thank Google, the contributors, mentors, and program administrators. GSoC projects have contributed lasting capabilities to OpenCV, including the original DNN module and the JavaScript interface, as described in "OpenCV's anniversary history":https://opencv.org/anniversary/. See the "OpenCV GSoC pages":https://github.com/opencv/opencv/wiki/OpenCV_GSoC for annual project and participation information.
 
 h2. Previous contributors and supporters
 
@@ -52,13 +52,13 @@ We gratefully acknowledge the organizations whose earlier support helped build O
 | "NVIDIA":https://www.nvidia.com/ | Previously supported the Android, Embedded Linux, WinRT, and CUDA ports. |
 | Itseez | Previously supported the core programming team. |
 | Willow Garage | Supported the core programming team for five years. |
-| "Advanced Micro Devices (AMD)":https://www.amd.com/en | Supported OpenCV for three years. |
+| "Advanced Micro Devices":https://www.amd.com/en (AMD) | Supported OpenCV for three years. |
 
 h2. Other organizational contributions
 
 | *Organization* | *Contribution* |
 | "Xperience AI":https://www.xperience.ai/ | Contributions to the core programming team. |
-| "Shenzhen Institute of Artificial Intelligence and Robotics for Society (AIRS)":https://airs.cuhk.edu.cn/en | Support for the OpenCV China team and core development. |
+| "Shenzhen Institute of Artificial Intelligence and Robotics for Society":https://airs.cuhk.edu.cn/en (AIRS) | Support for the OpenCV China team and core development. |
 
 These contributions are also acknowledged in "OpenCV's anniversary history":https://opencv.org/anniversary/.
 
