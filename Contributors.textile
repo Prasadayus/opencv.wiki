@@ -17,10 +17,12 @@ h2. Original OpenCV committee (vision, functionality proposals etc.):
 |  Prof.        |  Stan Sclaroff    |  Boston University|
 |  Prof.        |  Carlo Tomasi     |  Duke University|
 
-h2. Core contributors
+h2. Current core contributors
 
 | *Organization* | *Contribution* |
 | "Big Vision":https://www.bigvision.ai/ | Core contributor supporting OpenCV development and maintenance. |
+| "Xperience AI":https://www.xperience.ai/ | Current contributor supporting the core programming team. |
+| "Shenzhen Institute of Artificial Intelligence and Robotics for Society":https://airs.cuhk.edu.cn/en (AIRS) | Current contributor supporting the OpenCV China team and core development. |
 
 h2. Current supporters
 
@@ -53,14 +55,6 @@ We gratefully acknowledge the organizations whose earlier support helped build O
 | Itseez | Previously supported the core programming team. |
 | Willow Garage | Supported the core programming team for five years. |
 | "Advanced Micro Devices":https://www.amd.com/en (AMD) | Supported OpenCV for three years. |
-
-h2. Other organizational contributions
-
-| *Organization* | *Contribution* |
-| "Xperience AI":https://www.xperience.ai/ | Contributions to the core programming team. |
-| "Shenzhen Institute of Artificial Intelligence and Robotics for Society":https://airs.cuhk.edu.cn/en (AIRS) | Support for the OpenCV China team and core development. |
-
-These contributions are also acknowledged in "OpenCV's anniversary history":https://opencv.org/anniversary/.
 
 h2. Software acknowledgments
 
