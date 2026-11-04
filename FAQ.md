@@ -90,6 +90,19 @@ Links: [Green's Theorem](http://en.wikipedia.org/wiki/Green's_theorem)
 
 # DNN
 
+OpenCV 4.x ships a single DNN engine (the "classic" engine). OpenCV 5.x adds a new graph engine and keeps the classic one for compatibility. The model readers (`readNetFromONNX`, `readNetFromTensorflow`, `readNetFromTFLite`, ...) take an `engine` argument of type `cv::dnn::EngineType` (default `ENGINE_AUTO`):
+
+- `ENGINE_CLASSIC` (1) — the 4.x engine. Required for non-CPU back-ends (CUDA, OpenCL, etc.).
+- `ENGINE_NEW` (2) — the new 5.x graph engine. CPU only for now.
+- `ENGINE_AUTO` (3, default) — try the new engine, fall back to the classic one.
+- `ENGINE_ORT` (4) — delegate to ONNX Runtime (ONNX models only; requires `-DWITH_ONNXRUNTIME=ON`).
+
+The engine can also be forced globally with the `OPENCV_FORCE_DNN_ENGINE` environment variable, using the same numeric values as the enum (e.g. `OPENCV_FORCE_DNN_ENGINE=1` forces the classic engine).
+
+## DNN 4.x
+
+The questions below are about the classic Caffe/TensorFlow/ONNX parsers from the 4.x line. They still apply to the classic engine in 5.x (see the next subsection).
+
 **Q**: _Cannot read frozen object detection ``.pb`` with OpenCV DNN API after it was trained with TF Object Detection API. What is the reason?_
 
 **A**: TF Object Detection API provides opportunities for detection model training. There are scripts for TF2, TF1.5 training and further model export, namely ``model_main_tf2.py`` and ``exporter_main_v2.py``, ``model_main.py`` and ``export_inference_graph.py``. After ``exporter_main_v2.py`` execution the model, checkpoints and variables will be saved in the specified directory. Observing this model after freezing, you will find ``StatefulPartitionedCall/...`` nodes. It indicates TF Eager Mode, which is not supported in OpenCV.
@@ -131,6 +144,25 @@ See this [thread](https://github.com/opencv/opencv/issues/23730) for me details
 
 See [Python #791](https://github.com/opencv/opencv-python/issues/791), [#22402](https://github.com/opencv/opencv/issues/22402)
 
+## DNN 5.x — Classic engine (`ENGINE_CLASSIC`)
+
+The classic engine in 5.x uses the same parsers and layer set as 4.x, so the questions above still apply. Select it with `ENGINE_CLASSIC` (or `OPENCV_FORCE_DNN_ENGINE=1`) when you need a non-CPU back-end (CUDA, OpenCL/`UMat`, ...), which the new engine does not support yet.
+
+## DNN 5.x — New engine (`ENGINE_NEW`/`ENGINE_AUTO`) and ONNX Runtime (`ENGINE_ORT`)
+
+**Q**: _A transformer / dynamic-shape ONNX model fails to load with the default or classic engine. What can I do?_
+
+**A**: Models with dynamic shapes or operators the built-in parsers don't support (e.g. `SplitToSequence`, dynamic axes from transformer exports) can be delegated to ONNX Runtime by passing `ENGINE_ORT`:
+```python
+net = cv2.dnn.readNetFromONNX(model_path, cv2.dnn.ENGINE_ORT)
+```
+This requires OpenCV built with `-DWITH_ONNXRUNTIME=ON`; otherwise OpenCV logs a warning and falls back to `ENGINE_AUTO`.
+
+**Q**: _On Windows, ONNX Runtime (`ENGINE_ORT`) crashes or reports a version/symbol mismatch. Why?_
+
+**A**: Windows ships its own copy of `onnxruntime.dll` in `C:\Windows\System32\` as part of the OS (Windows ML). Because of the Windows DLL search order, this system copy — which is often older than the ONNX Runtime OpenCV was built/linked against — can be loaded instead of the redistributable shipped with your application, leading to version mismatches, missing-symbol errors, or crashes. Make sure the intended `onnxruntime.dll` is the one actually loaded: ship it next to your executable and control the load order (e.g. `SetDefaultDllDirectories`/`AddDllDirectory`, or an app-local manifest), rather than relying on the system copy.
+
+**Discussion:** <!-- TODO: paste MS tracker (microsoft/onnxruntime) link here --> TBD
 
 # Python Bindings
 
