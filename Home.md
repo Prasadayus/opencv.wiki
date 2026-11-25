@@ -10,7 +10,7 @@ General resources
 - :speech_balloon: [Q&A forum](https://forum.opencv.org) - ask questions and share your knowledge by answering others' questions
 
 - :books: [Documentation](https://docs.opencv.org/):
-    - latest release: [5.0.0](https://docs.opencv.org/5.0.0)
+    - latest release: [5.1.0](https://docs.opencv.org/5.1.0)
     - nightly releases: [4.x](https://docs.opencv.org/4.x) and [5.x](https://docs.opencv.org/5.x) branchs
 
 - :hammer_and_wrench: [Changelog](OpenCV-Change-Logs) - highlights for each library release
