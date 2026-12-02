@@ -16,6 +16,8 @@ Before you start contributing you should
 
 -   Make sure that nobody beat you into fixing or reporting the issue by doing a search on the Github [OpenCV issues page](https://github.com/opencv/opencv/issues), and making sure that there isn't someone working on it. In the latter case you might provide support or suggestion in the issue or in the linked pull request.
 
+-   If you use AI tools to prepare a patch, an issue or a comment, follow the [AI policy](https://github.com/opencv/opencv/blob/5.x/AI_POLICY.md): disclose the AI-generated parts, add your own commentary on them, and make sure you understand the code you submit. Agents working in the repository must follow [AGENTS.md](https://github.com/opencv/opencv/blob/5.x/AGENTS.md). Contributions produced by a fully autonomous agent are not accepted.
+
 -   If you have a question about the software, then this is **NOT** the right place. You should open up a question at the [OpenCV Q&A forum](https://forum.opencv.org/). In order to post a decent question from the start, feel free to read the official [forum guidelines](https://forum.opencv.org/faq/).
 
 Before you open up anything on the OpenCV GitHub page, be sure that you are at the right place with your problem.
@@ -57,6 +59,7 @@ Following these guidelines will increase the likelihood of your pull request bei
 6.  Make sure to choose the right base branch and to follow the [[Coding_Style_Guide]] for your code.
 7. Make sure to add tests for new functionality or test that reproduces fixed bug with related test data. Please do not add extra images or videos, if some of existing media files are suitable.
 8. Make sure to add performance tests, if you propose optimization or the patch could affect performance of major functionality. See [HowToWritePerfTests](HowToWritePerfTests) page to implement good tests and [HowToUsePerfTests](HowToUsePerfTests) page to run performance tests properly.
+9. Keep the Pull Request Readiness Checklist from the PR template in the description of your pull request. Do not drop, reword or reorder its items, and tick a box only when the statement is true for your patch.
 
 Testing and merging pull requests
 ---------------------------------
