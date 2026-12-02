@@ -23,11 +23,11 @@ Preserve ABI compatibility            | :x:                | :x::grey_exclamatio
 Change applicable only to this branch | :heavy_check_mark: | :heavy_check_mark:    |
 Bugfix / minor fix                    | :point_right:      | :heavy_check_mark:    |
 Optimization                          | :point_right:      | :x:    |
-Small feature                         | :point_right:      | :x:                   |
+Small feature                         | :heavy_check_mark: | :x:                   |
 Large feature                         | :heavy_check_mark: | :x:                   |
 
 - :grey_exclamation: - avoid major breakages
-- :point_right: - rebase to previous branch if patch is applicable, it will be ported to other branches by the Core team in a week or two
+- :point_right: - rebase to the previous branch if the patch is applicable there; a change needed in both branches has to be submitted to each of them separately
 
 ### 5.x
 
@@ -42,7 +42,7 @@ This is the branch for [4.x](https://github.com/opencv/opencv/tree/4.x) releases
 
 * API compatibility must be preserved
 * Incompatible improvements or large features should be targeted to _5.x_ branch
-* We will merge changes from _4.x_ into _5.x_ regularly (weekly/bi-weekly)
+* Changes from _4.x_ are no longer merged into _5.x_ on a regular basis: the branches have diverged too much. If your change is needed in both branches, submit a separate pull request to each of them.
   There is no regular process for backporting patches from _5.x_ branch
 
 ### EOL branches
