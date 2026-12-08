@@ -20,30 +20,32 @@ Policy                                |   5.x              |    4.x             
 ------------------------------------- | ------------------ | --------------------- |
 Preserve API compatibility            | :heavy_check_mark: | :heavy_check_mark:    |
 Preserve ABI compatibility            | :x:                | :x::grey_exclamation: |
-Change applicable only to this branch | :heavy_check_mark: | :heavy_check_mark:    |
-Bugfix / minor fix                    | :point_right:      | :heavy_check_mark:    |
-Optimization                          | :point_right:      | :x:    |
+Change applicable only to this branch | :heavy_check_mark: | :x:                   |
+Bugfix / minor fix                    | :heavy_check_mark: | :x:                   |
+Optimization                          | :heavy_check_mark: | :x:                   |
 Small feature                         | :heavy_check_mark: | :x:                   |
 Large feature                         | :heavy_check_mark: | :x:                   |
+Critical security fix                 | :heavy_check_mark: | :heavy_check_mark:    |
 
 - :grey_exclamation: - avoid major breakages
-- :point_right: - rebase to the previous branch if the patch is applicable there; a change needed in both branches has to be submitted to each of them separately
+- _4.x_ no longer accepts new patches: only backports that an OpenCV maintainer has explicitly requested until 4.15.0 is released, and fixes for critical security vulnerabilities after that.
 
 ### 5.x
 
-This is the major development branch for [5.x](https://github.com/opencv/opencv/tree/5.x) releases since 5.0.0. Please use it by default for your pull requests.
+This is the major development branch for [5.x](https://github.com/opencv/opencv/tree/5.x) releases since 5.0.0. All new work goes here: bug fixes, optimizations, features and API changes alike.
 
 * API compatibility must be preserved
 
 
 ### 4.x
 
-This is the branch for [4.x](https://github.com/opencv/opencv/tree/4.x) releases. The branch is switched to maintenance mode. No new features are accepted here.
+This is the branch for [4.x](https://github.com/opencv/opencv/tree/4.x) releases. 4.15.0, planned for December 2026, is the final regular 4.x release. See the [announcement](https://github.com/opencv/opencv/issues/31466) for the full statement.
 
+* Since 8 December 2026 the branch no longer accepts new patches or pull requests. The only exception is a backport from _5.x_ that an OpenCV maintainer has explicitly requested.
+* Pull requests submitted before that date are still being reviewed for inclusion in 4.15.0, but submission is not a guarantee of acceptance. Pull requests that change the API may be closed.
+* After 4.15.0 is released, the branch stays open only for fixes addressing critical security vulnerabilities. Routine bug fixes, performance improvements, new features and API changes are not accepted.
 * API compatibility must be preserved
-* Incompatible improvements or large features should be targeted to _5.x_ branch
-* Changes from _4.x_ are no longer merged into _5.x_ on a regular basis: the branches have diverged too much. If your change is needed in both branches, submit a separate pull request to each of them.
-  There is no regular process for backporting patches from _5.x_ branch
+* Changes from _4.x_ are no longer merged into _5.x_: the branches have diverged too much. There is no regular process for backporting patches from _5.x_ either.
 
 ### EOL branches
 
@@ -57,6 +59,8 @@ Rebasing a pull request between branches
 ----------------------------------------
 
 _If you can not do this by yourself, please ask maintainers for help._
+
+Rebasing onto _4.x_ applies only when an OpenCV maintainer has asked for the patch there. Otherwise target _5.x_.
 
 Example of rebasing from 5.x branch to 4.x branch:
 * do not close the existing pull request
